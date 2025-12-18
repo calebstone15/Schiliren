@@ -4,8 +4,8 @@ from PIL import Image, ImageDraw, ImageTk
 import random
 import os
 import numpy as np
-import math  # Added for sqrt in linear mode fix
-import scipy.ndimage as ndimage  # Added for blob counting; pip install scipy if needed
+import math
+import scipy.ndimage as ndimage  # For blob counting; pip install scipy if needed
 
 # Initial parameters
 initial_max_dot_size = 5
@@ -37,7 +37,7 @@ def update_preview(val=None):  # val is unused but required for Scale command
     num_dots = int(dots_per_inch * preview_area_sq_inch)
 
     if current_mode == 'linear':
-        # Linear pattern: fixed to use dots per sq inch (sqrt for linear spacing)
+        # Linear pattern: calculate linear density from areal density
         linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
         spacing_px = max(1, int(DPI / linear_dpi))
         for x in range(0, preview_width, spacing_px):
@@ -112,7 +112,7 @@ def save_image():
     scaled_dot_size = max(1, int(dot_size * size_scale_factor))
 
     if current_mode == 'linear':
-        # Fixed: use sqrt for true dots per sq inch
+        # Calculate linear density from areal density
         linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
         spacing_px = max(1, int(DPI / linear_dpi))
         for x in range(0, width, spacing_px):
