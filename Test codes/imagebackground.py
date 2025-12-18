@@ -4,6 +4,7 @@ from PIL import Image, ImageDraw, ImageTk
 import random
 import os
 import numpy as np
+import math
 
 # Initial parameters
 initial_max_dot_size = 5
@@ -31,7 +32,8 @@ def update_preview(val=None):  # val is unused but required for Scale command
 
     if current_mode == 'linear':
         # Linear pattern: spacing based on preview pixels
-        spacing_px = max(1, int(100 / dots_per_inch)) if dots_per_inch > 0 else preview_width
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
+        spacing_px = max(1, int(100 / linear_dpi))
         for x in range(0, preview_width, spacing_px):
             for y in range(0, preview_height, spacing_px):
                 canvas.create_oval(x - dot_size, y - dot_size,
@@ -95,7 +97,8 @@ def save_image():
     scaled_dot_size = max(1, int(dot_size * size_scale_factor))
 
     if current_mode == 'linear':
-        spacing_px = max(1, int(300 / dots_per_inch)) if dots_per_inch > 0 else width
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
+        spacing_px = max(1, int(300 / linear_dpi))
         for x in range(0, width, spacing_px):
             for y in range(0, height, spacing_px):
                 draw.ellipse((x - scaled_dot_size, y - scaled_dot_size,
