@@ -11,7 +11,6 @@ import scipy.ndimage as ndimage  # Requires: pip install scipy
 initial_max_dot_size = 5
 initial_density = 10  # Changed to match your usage (10 dots/sq inch)
 initial_dpi = 300     # Initial DPI value
-# Remove initial_printer_dpi
 image_size = [960, 540]
 output_width = 1920
 output_height = 1080
