@@ -1,0 +1,1556 @@
+************* Module OperationalCode
+Test codes/OperationalCode.py:27:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:36:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:73:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:77:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:84:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:91:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:123:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:126:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:142:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:151:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:152:0: C0301: Line too long (122/100) (line-too-long)
+Test codes/OperationalCode.py:157:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:164:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:167:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:173:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:206:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:210:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:218:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:226:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:249:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:254:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/OperationalCode.py:418:0: C0304: Final newline missing (missing-final-newline)
+Test codes/OperationalCode.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+Test codes/OperationalCode.py:1:0: C0103: Module name "OperationalCode" doesn't conform to snake_case naming style (invalid-name)
+Test codes/OperationalCode.py:3:0: E0401: Unable to import 'PIL' (import-error)
+Test codes/OperationalCode.py:6:0: E0401: Unable to import 'numpy' (import-error)
+Test codes/OperationalCode.py:8:0: R0402: Use 'from scipy import ndimage' instead (consider-using-from-import)
+Test codes/OperationalCode.py:8:0: E0401: Unable to import 'scipy.ndimage' (import-error)
+Test codes/OperationalCode.py:11:0: C0103: Constant name "initial_max_dot_size" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/OperationalCode.py:12:0: C0103: Constant name "initial_density" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/OperationalCode.py:13:0: C0103: Constant name "initial_dpi" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/OperationalCode.py:16:0: C0103: Constant name "output_width" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/OperationalCode.py:17:0: C0103: Constant name "output_height" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/OperationalCode.py:18:0: C0103: Constant name "current_mode" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/OperationalCode.py:19:0: C0103: Constant name "preview_image" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/OperationalCode.py:22:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:22:0: R0914: Too many local variables (22/15) (too-many-locals)
+Test codes/OperationalCode.py:23:4: W0603: Using the global statement (global-statement)
+Test codes/OperationalCode.py:22:0: R0912: Too many branches (16/12) (too-many-branches)
+Test codes/OperationalCode.py:22:0: R0915: Too many statements (60/50) (too-many-statements)
+Test codes/OperationalCode.py:22:19: W0613: Unused argument 'val' (unused-argument)
+Test codes/OperationalCode.py:118:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:118:29: W0613: Unused argument 'event' (unused-argument)
+Test codes/OperationalCode.py:133:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:136:4: W0612: Unused variable 'labels' (unused-variable)
+Test codes/OperationalCode.py:140:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:140:0: R0914: Too many local variables (32/15) (too-many-locals)
+Test codes/OperationalCode.py:152:11: R0916: Too many boolean expressions in if statement (6/5) (too-many-boolean-expressions)
+Test codes/OperationalCode.py:263:11: W0718: Catching too general exception Exception (broad-exception-caught)
+Test codes/OperationalCode.py:140:0: R0912: Too many branches (19/12) (too-many-branches)
+Test codes/OperationalCode.py:140:0: R0915: Too many statements (77/50) (too-many-statements)
+Test codes/OperationalCode.py:267:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:268:4: W0603: Using the global statement (global-statement)
+Test codes/OperationalCode.py:273:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:274:4: W0603: Using the global statement (global-statement)
+Test codes/OperationalCode.py:279:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:280:4: W0603: Using the global statement (global-statement)
+Test codes/OperationalCode.py:285:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:286:4: W0603: Using the global statement (global-statement)
+Test codes/OperationalCode.py:291:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:292:4: W0603: Using the global statement (global-statement)
+Test codes/OperationalCode.py:297:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:298:4: W0603: Using the global statement (global-statement)
+Test codes/OperationalCode.py:303:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:318:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/OperationalCode.py:318:21: W0613: Unused argument 'event' (unused-argument)
+Test codes/OperationalCode.py:4:0: C0411: standard import "random" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/OperationalCode.py:5:0: C0411: standard import "os" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/OperationalCode.py:7:0: C0411: standard import "math" should be placed before third party imports "PIL.Image", "numpy" (wrong-import-order)
+************* Module finalbackgroundcode
+Test codes/finalbackgroundcode.py:73:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/finalbackgroundcode.py:85:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/finalbackgroundcode.py:93:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/finalbackgroundcode.py:96:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/finalbackgroundcode.py:100:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/finalbackgroundcode.py:128:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/finalbackgroundcode.py:132:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/finalbackgroundcode.py:135:0: C0301: Line too long (190/100) (line-too-long)
+Test codes/finalbackgroundcode.py:199:78: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/finalbackgroundcode.py:250:0: C0304: Final newline missing (missing-final-newline)
+Test codes/finalbackgroundcode.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+Test codes/finalbackgroundcode.py:3:0: E0401: Unable to import 'PIL' (import-error)
+Test codes/finalbackgroundcode.py:6:0: E0401: Unable to import 'numpy' (import-error)
+Test codes/finalbackgroundcode.py:8:0: R0402: Use 'from scipy import ndimage' instead (consider-using-from-import)
+Test codes/finalbackgroundcode.py:8:0: E0401: Unable to import 'scipy.ndimage' (import-error)
+Test codes/finalbackgroundcode.py:11:0: C0103: Constant name "initial_max_dot_size" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/finalbackgroundcode.py:12:0: C0103: Constant name "initial_density" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/finalbackgroundcode.py:14:0: C0103: Constant name "output_width" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/finalbackgroundcode.py:15:0: C0103: Constant name "output_height" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/finalbackgroundcode.py:17:0: C0103: Constant name "current_mode" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/finalbackgroundcode.py:20:0: C0103: Constant name "preview_image" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/finalbackgroundcode.py:23:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/finalbackgroundcode.py:24:4: W0603: Using the global statement (global-statement)
+Test codes/finalbackgroundcode.py:23:19: W0613: Unused argument 'val' (unused-argument)
+Test codes/finalbackgroundcode.py:63:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/finalbackgroundcode.py:66:4: W0612: Unused variable 'labels' (unused-variable)
+Test codes/finalbackgroundcode.py:70:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/finalbackgroundcode.py:70:0: R0914: Too many local variables (23/15) (too-many-locals)
+Test codes/finalbackgroundcode.py:136:11: W0718: Catching too general exception Exception (broad-exception-caught)
+Test codes/finalbackgroundcode.py:70:0: R0912: Too many branches (13/12) (too-many-branches)
+Test codes/finalbackgroundcode.py:140:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/finalbackgroundcode.py:141:4: W0603: Using the global statement (global-statement)
+Test codes/finalbackgroundcode.py:147:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/finalbackgroundcode.py:148:4: W0603: Using the global statement (global-statement)
+Test codes/finalbackgroundcode.py:153:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/finalbackgroundcode.py:154:4: W0603: Using the global statement (global-statement)
+Test codes/finalbackgroundcode.py:159:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/finalbackgroundcode.py:173:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/finalbackgroundcode.py:173:21: W0613: Unused argument 'event' (unused-argument)
+Test codes/finalbackgroundcode.py:4:0: C0411: standard import "random" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/finalbackgroundcode.py:5:0: C0411: standard import "os" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/finalbackgroundcode.py:7:0: C0411: standard import "math" should be placed before third party imports "PIL.Image", "numpy" (wrong-import-order)
+************* Module imagebackground
+Test codes/imagebackground.py:64:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/imagebackground.py:74:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/imagebackground.py:82:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/imagebackground.py:85:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/imagebackground.py:89:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/imagebackground.py:118:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/imagebackground.py:190:78: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/imagebackground.py:231:0: C0304: Final newline missing (missing-final-newline)
+Test codes/imagebackground.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+Test codes/imagebackground.py:3:0: E0401: Unable to import 'PIL' (import-error)
+Test codes/imagebackground.py:6:0: E0401: Unable to import 'numpy' (import-error)
+Test codes/imagebackground.py:9:0: C0103: Constant name "initial_max_dot_size" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/imagebackground.py:10:0: C0103: Constant name "initial_density" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/imagebackground.py:12:0: C0103: Constant name "output_width" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/imagebackground.py:13:0: C0103: Constant name "output_height" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/imagebackground.py:16:0: C0103: Constant name "current_mode" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/imagebackground.py:19:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/imagebackground.py:49:8: W0601: Global variable 'preview_image' undefined at the module level (global-variable-undefined)
+Test codes/imagebackground.py:19:19: W0613: Unused argument 'val' (unused-argument)
+Test codes/imagebackground.py:61:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/imagebackground.py:61:0: R0914: Too many local variables (20/15) (too-many-locals)
+Test codes/imagebackground.py:122:11: W0718: Catching too general exception Exception (broad-exception-caught)
+Test codes/imagebackground.py:61:0: R0912: Too many branches (13/12) (too-many-branches)
+Test codes/imagebackground.py:126:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/imagebackground.py:127:4: W0603: Using the global statement (global-statement)
+Test codes/imagebackground.py:133:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/imagebackground.py:134:4: W0603: Using the global statement (global-statement)
+Test codes/imagebackground.py:139:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/imagebackground.py:140:4: W0603: Using the global statement (global-statement)
+Test codes/imagebackground.py:145:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/imagebackground.py:160:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/imagebackground.py:160:21: W0613: Unused argument 'event' (unused-argument)
+Test codes/imagebackground.py:4:0: C0411: standard import "random" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/imagebackground.py:5:0: C0411: standard import "os" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/imagebackground.py:6:0: W0611: Unused numpy imported as np (unused-import)
+************* Module test2backgroundcode
+Test codes/test2backgroundcode.py:12:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test2backgroundcode.py:17:0: C0301: Line too long (112/100) (line-too-long)
+Test codes/test2backgroundcode.py:25:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test2backgroundcode.py:33:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test2backgroundcode.py:36:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test2backgroundcode.py:40:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test2backgroundcode.py:68:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test2backgroundcode.py:72:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test2backgroundcode.py:75:0: C0301: Line too long (154/100) (line-too-long)
+Test codes/test2backgroundcode.py:105:0: C0304: Final newline missing (missing-final-newline)
+Test codes/test2backgroundcode.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+Test codes/test2backgroundcode.py:9:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test2backgroundcode.py:9:0: R0914: Too many local variables (24/15) (too-many-locals)
+Test codes/test2backgroundcode.py:10:15: E0602: Undefined variable 'dot_size_scale' (undefined-variable)
+Test codes/test2backgroundcode.py:11:20: E0602: Undefined variable 'spacing_scale' (undefined-variable)
+Test codes/test2backgroundcode.py:23:8: E0602: Undefined variable 'messagebox' (undefined-variable)
+Test codes/test2backgroundcode.py:27:16: E0602: Undefined variable 'filedialog' (undefined-variable)
+Test codes/test2backgroundcode.py:30:19: E0602: Undefined variable 'os' (undefined-variable)
+Test codes/test2backgroundcode.py:38:10: E0602: Undefined variable 'Image' (undefined-variable)
+Test codes/test2backgroundcode.py:39:11: E0602: Undefined variable 'ImageDraw' (undefined-variable)
+Test codes/test2backgroundcode.py:43:36: E0602: Undefined variable 'image_size' (undefined-variable)
+Test codes/test2backgroundcode.py:43:60: E0602: Undefined variable 'image_size' (undefined-variable)
+Test codes/test2backgroundcode.py:46:7: E0602: Undefined variable 'current_mode' (undefined-variable)
+Test codes/test2backgroundcode.py:47:21: E0602: Undefined variable 'math' (undefined-variable)
+Test codes/test2backgroundcode.py:53:9: E0602: Undefined variable 'current_mode' (undefined-variable)
+Test codes/test2backgroundcode.py:58:19: E0602: Undefined variable 'random' (undefined-variable)
+Test codes/test2backgroundcode.py:63:16: E0602: Undefined variable 'random' (undefined-variable)
+Test codes/test2backgroundcode.py:64:16: E0602: Undefined variable 'random' (undefined-variable)
+Test codes/test2backgroundcode.py:65:31: E0602: Undefined variable 'random' (undefined-variable)
+Test codes/test2backgroundcode.py:70:16: E0602: Undefined variable 'count_dots' (undefined-variable)
+Test codes/test2backgroundcode.py:76:11: W0718: Catching too general exception Exception (broad-exception-caught)
+Test codes/test2backgroundcode.py:75:8: E0602: Undefined variable 'messagebox' (undefined-variable)
+Test codes/test2backgroundcode.py:77:8: E0602: Undefined variable 'messagebox' (undefined-variable)
+Test codes/test2backgroundcode.py:9:0: R0912: Too many branches (13/12) (too-many-branches)
+Test codes/test2backgroundcode.py:82:19: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:82:28: E0602: Undefined variable 'root' (undefined-variable)
+Test codes/test2backgroundcode.py:86:0: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:86:63: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:87:18: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:88:20: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:89:28: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:92:0: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:92:64: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:93:19: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:94:21: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:95:29: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:98:0: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:98:50: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:99:10: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:100:12: E0602: Undefined variable 'tk' (undefined-variable)
+Test codes/test2backgroundcode.py:101:20: E0602: Undefined variable 'tk' (undefined-variable)
+************* Module test3
+Test codes/test3.py:64:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:67:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:74:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:81:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:115:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:118:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:138:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:150:57: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:157:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:164:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:167:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:173:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:206:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:209:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:217:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:225:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:251:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:256:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:356:76: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:362:78: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/test3.py:363:0: C0301: Line too long (112/100) (line-too-long)
+Test codes/test3.py:372:0: C0301: Line too long (101/100) (line-too-long)
+Test codes/test3.py:420:0: C0304: Final newline missing (missing-final-newline)
+Test codes/test3.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+Test codes/test3.py:3:0: E0401: Unable to import 'PIL' (import-error)
+Test codes/test3.py:6:0: E0401: Unable to import 'numpy' (import-error)
+Test codes/test3.py:8:0: R0402: Use 'from scipy import ndimage' instead (consider-using-from-import)
+Test codes/test3.py:8:0: E0401: Unable to import 'scipy.ndimage' (import-error)
+Test codes/test3.py:11:0: C0103: Constant name "initial_max_dot_size" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/test3.py:12:0: C0103: Constant name "initial_density" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/test3.py:13:0: C0103: Constant name "initial_dpi" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/test3.py:14:0: C0103: Constant name "initial_printer_dpi" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/test3.py:16:0: C0103: Constant name "output_width" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/test3.py:17:0: C0103: Constant name "output_height" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/test3.py:18:0: C0103: Constant name "current_mode" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/test3.py:19:0: C0103: Constant name "preview_image" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/test3.py:22:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:22:0: R0914: Too many local variables (21/15) (too-many-locals)
+Test codes/test3.py:23:4: W0603: Using the global statement (global-statement)
+Test codes/test3.py:22:0: R0912: Too many branches (18/12) (too-many-branches)
+Test codes/test3.py:22:0: R0915: Too many statements (55/50) (too-many-statements)
+Test codes/test3.py:22:19: W0613: Unused argument 'val' (unused-argument)
+Test codes/test3.py:110:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:110:29: W0613: Unused argument 'event' (unused-argument)
+Test codes/test3.py:126:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:129:4: W0612: Unused variable 'labels' (unused-variable)
+Test codes/test3.py:133:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:133:0: R0914: Too many local variables (33/15) (too-many-locals)
+Test codes/test3.py:263:11: W0718: Catching too general exception Exception (broad-exception-caught)
+Test codes/test3.py:133:0: R0912: Too many branches (21/12) (too-many-branches)
+Test codes/test3.py:133:0: R0915: Too many statements (83/50) (too-many-statements)
+Test codes/test3.py:137:4: W0612: Unused variable 'printer_dpi' (unused-variable)
+Test codes/test3.py:234:8: W0612: Unused variable 'threshold' (unused-variable)
+Test codes/test3.py:267:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:268:4: W0603: Using the global statement (global-statement)
+Test codes/test3.py:273:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:274:4: W0603: Using the global statement (global-statement)
+Test codes/test3.py:279:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:280:4: W0603: Using the global statement (global-statement)
+Test codes/test3.py:285:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:286:4: W0603: Using the global statement (global-statement)
+Test codes/test3.py:291:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:292:4: W0603: Using the global statement (global-statement)
+Test codes/test3.py:297:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:298:4: W0603: Using the global statement (global-statement)
+Test codes/test3.py:303:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:318:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/test3.py:318:21: W0613: Unused argument 'event' (unused-argument)
+Test codes/test3.py:4:0: C0411: standard import "random" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/test3.py:5:0: C0411: standard import "os" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/test3.py:7:0: C0411: standard import "math" should be placed before third party imports "PIL.Image", "numpy" (wrong-import-order)
+************* Module testbackgroundcode
+Test codes/testbackgroundcode.py:48:0: C0301: Line too long (101/100) (line-too-long)
+Test codes/testbackgroundcode.py:83:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/testbackgroundcode.py:93:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/testbackgroundcode.py:101:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/testbackgroundcode.py:104:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/testbackgroundcode.py:108:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/testbackgroundcode.py:137:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/testbackgroundcode.py:141:0: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/testbackgroundcode.py:144:0: C0301: Line too long (150/100) (line-too-long)
+Test codes/testbackgroundcode.py:213:78: C0303: Trailing whitespace (trailing-whitespace)
+Test codes/testbackgroundcode.py:254:0: C0304: Final newline missing (missing-final-newline)
+Test codes/testbackgroundcode.py:1:0: C0114: Missing module docstring (missing-module-docstring)
+Test codes/testbackgroundcode.py:3:0: E0401: Unable to import 'PIL' (import-error)
+Test codes/testbackgroundcode.py:6:0: E0401: Unable to import 'numpy' (import-error)
+Test codes/testbackgroundcode.py:8:0: R0402: Use 'from scipy import ndimage' instead (consider-using-from-import)
+Test codes/testbackgroundcode.py:8:0: E0401: Unable to import 'scipy.ndimage' (import-error)
+Test codes/testbackgroundcode.py:11:0: C0103: Constant name "initial_max_dot_size" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/testbackgroundcode.py:12:0: C0103: Constant name "initial_density" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/testbackgroundcode.py:14:0: C0103: Constant name "output_width" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/testbackgroundcode.py:15:0: C0103: Constant name "output_height" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/testbackgroundcode.py:18:0: C0103: Constant name "current_mode" doesn't conform to UPPER_CASE naming style (invalid-name)
+Test codes/testbackgroundcode.py:24:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/testbackgroundcode.py:24:0: R0914: Too many local variables (18/15) (too-many-locals)
+Test codes/testbackgroundcode.py:57:8: W0601: Global variable 'preview_image' undefined at the module level (global-variable-undefined)
+Test codes/testbackgroundcode.py:24:19: W0613: Unused argument 'val' (unused-argument)
+Test codes/testbackgroundcode.py:69:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/testbackgroundcode.py:75:4: W0612: Unused variable 'labels' (unused-variable)
+Test codes/testbackgroundcode.py:80:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/testbackgroundcode.py:80:0: R0914: Too many local variables (21/15) (too-many-locals)
+Test codes/testbackgroundcode.py:145:11: W0718: Catching too general exception Exception (broad-exception-caught)
+Test codes/testbackgroundcode.py:80:0: R0912: Too many branches (13/12) (too-many-branches)
+Test codes/testbackgroundcode.py:149:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/testbackgroundcode.py:150:4: W0603: Using the global statement (global-statement)
+Test codes/testbackgroundcode.py:156:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/testbackgroundcode.py:157:4: W0603: Using the global statement (global-statement)
+Test codes/testbackgroundcode.py:162:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/testbackgroundcode.py:163:4: W0603: Using the global statement (global-statement)
+Test codes/testbackgroundcode.py:168:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/testbackgroundcode.py:183:0: C0116: Missing function or method docstring (missing-function-docstring)
+Test codes/testbackgroundcode.py:183:21: W0613: Unused argument 'event' (unused-argument)
+Test codes/testbackgroundcode.py:4:0: C0411: standard import "random" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/testbackgroundcode.py:5:0: C0411: standard import "os" should be placed before third party import "PIL.Image" (wrong-import-order)
+Test codes/testbackgroundcode.py:7:0: C0411: standard import "math" should be placed before third party imports "PIL.Image", "numpy" (wrong-import-order)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[262:355]
+==test3:[262:355]
+    except Exception as e:
+        messagebox.showerror("Save Error", f"Failed to save image: {e}")
+
+# Mode switching functions
+def set_mode_linear():
+    global current_mode
+    current_mode = 'linear'
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_linear_square():
+    global current_mode
+    current_mode = 'linear-square'
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_random():
+    global current_mode
+    current_mode = 'random'
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_random_square():
+    global current_mode
+    current_mode = 'random-square'
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_multi_size():
+    global current_mode
+    current_mode = 'multi-size'
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_static():
+    global current_mode
+    current_mode = 'static'
+    update_mode_buttons()
+    update_preview()
+
+def update_mode_buttons():
+    linear_button.config(relief=tk.SUNKEN if current_mode == 'linear' else tk.RAISED)
+    linear_square_button.config(relief=tk.SUNKEN if current_mode == 'linear-square' else tk.RAISED)
+    random_button.config(relief=tk.SUNKEN if current_mode == 'random' else tk.RAISED)
+    random_square_button.config(relief=tk.SUNKEN if current_mode == 'random-square' else tk.RAISED)
+    multi_size_button.config(relief=tk.SUNKEN if current_mode == 'multi-size' else tk.RAISED)
+    static_button.config(relief=tk.SUNKEN if current_mode == 'static' else tk.RAISED)
+
+# GUI setup
+root = tk.Tk()
+root.title("Schlieren Background Generator")
+
+canvas = tk.Canvas(root, width=image_size[0], height=image_size[1], bg='white')
+canvas.pack(fill=tk.BOTH, expand=True)
+
+def on_canvas_resize(event):
+    update_preview()
+canvas.bind("<Configure>", on_canvas_resize)
+
+mode_frame = tk.Frame(root)
+mode_frame.pack(pady=5)
+
+# First row of mode buttons
+row1_frame = tk.Frame(mode_frame)
+row1_frame.pack(pady=2)
+
+linear_button = tk.Button(row1_frame, text='Linear Dots', command=set_mode_linear)
+linear_button.pack(side=tk.LEFT, padx=5)
+linear_square_button = tk.Button(row1_frame, text='Linear Squares', command=set_mode_linear_square)
+linear_square_button.pack(side=tk.LEFT, padx=5)
+random_button = tk.Button(row1_frame, text='Random Dots', command=set_mode_random)
+random_button.pack(side=tk.LEFT, padx=5)
+
+# Second row of mode buttons
+row2_frame = tk.Frame(mode_frame)
+row2_frame.pack(pady=2)
+
+random_square_button = tk.Button(row2_frame, text='Random Squares', command=set_mode_random_square)
+random_square_button.pack(side=tk.LEFT, padx=5)
+multi_size_button = tk.Button(row2_frame, text='Multi-Size Dots', command=set_mode_multi_size)
+multi_size_button.pack(side=tk.LEFT, padx=5)
+static_button = tk.Button(row2_frame, text='Static Pattern', command=set_mode_static)
+static_button.pack(side=tk.LEFT, padx=5)
+
+control_frame = tk.Frame(root)
+control_frame.pack(pady=5)
+
+dot_size_scale = tk.Scale(control_frame, from_=1, to=10, orient=tk.HORIZONTAL, label='Dot Size',
+                          resolution=1, length=300, command=update_preview)
+dot_size_scale.set(initial_max_dot_size)
+dot_size_scale.pack(side=tk.LEFT)
+
+# Add DPI slider to control_frame (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==imagebackground:[121:231]
+==testbackgroundcode:[144:254]
+    except Exception as e:
+        messagebox.showerror("Save Error", f"Failed to save image: {e}")
+
+# Mode switching functions
+def set_mode_linear():
+    global current_mode
+    current_mode = 'linear'
+    spacing_scale.set(10)  # Lower density for linear pattern by default
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_random():
+    global current_mode
+    current_mode = 'random'
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_static():
+    global current_mode
+    current_mode = 'static'
+    update_mode_buttons()
+    update_preview()
+
+def update_mode_buttons():
+    # Update button appearance based on current mode
+    linear_button.config(relief=tk.SUNKEN if current_mode == 'linear' else tk.RAISED)
+    random_button.config(relief=tk.SUNKEN if current_mode == 'random' else tk.RAISED)
+    static_button.config(relief=tk.SUNKEN if current_mode == 'static' else tk.RAISED)
+
+# Create the main window
+root = tk.Tk()
+root.title("Schlieren Background Generator")
+
+# Create a canvas for preview (make it expandable)
+canvas = tk.Canvas(root, width=image_size[0], height=image_size[1], bg='white')
+canvas.pack(fill=tk.BOTH, expand=True)
+
+# Bind canvas resize event to update preview
+def on_canvas_resize(event):
+    update_preview()
+
+canvas.bind("<Configure>", on_canvas_resize)
+
+# Create a frame for mode selection
+mode_frame = tk.Frame(root)
+mode_frame.pack(pady=5)
+
+# Mode selection buttons
+linear_button = tk.Button(mode_frame, text='Linear Pattern', command=set_mode_linear)
+linear_button.pack(side=tk.LEFT, padx=5)
+
+random_button = tk.Button(mode_frame, text='Random Pattern', command=set_mode_random)
+random_button.pack(side=tk.LEFT, padx=5)
+
+static_button = tk.Button(mode_frame, text='Static Pattern', command=set_mode_static)
+static_button.pack(side=tk.LEFT, padx=5)
+
+# Create a frame for controls
+control_frame = tk.Frame(root)
+control_frame.pack(pady=5)
+
+# Slider for dot size
+dot_size_scale = tk.Scale(control_frame, from_=1, to=10, orient=tk.HORIZONTAL, label='Dot Size',
+                          resolution=1, length=300, command=update_preview)
+dot_size_scale.set(initial_max_dot_size)
+dot_size_scale.pack(side=tk.LEFT)
+
+# Slider for spacing/density
+spacing_scale = tk.Scale(control_frame, from_=1, to=100, orient=tk.HORIZONTAL,
+                         label='Density (dots per sq. inch)',
+                         resolution=1, length=300, command=update_preview)
+spacing_scale.set(initial_density)
+spacing_scale.pack(side=tk.LEFT)
+
+# Create a frame for resolution settings
+resolution_frame = tk.Frame(root)
+resolution_frame.pack(pady=5)
+
+# Width input
+tk.Label(resolution_frame, text="Output Width:").pack(side=tk.LEFT)
+width_var = tk.StringVar(value=str(output_width))  # Default 1920
+width_entry = tk.Entry(resolution_frame, textvariable=width_var, width=6)
+width_entry.pack(side=tk.LEFT, padx=5)
+
+# Height input
+tk.Label(resolution_frame, text="Output Height:").pack(side=tk.LEFT)
+height_var = tk.StringVar(value=str(output_height))  # Default 1080
+height_entry = tk.Entry(resolution_frame, textvariable=height_var, width=6)
+height_entry.pack(side=tk.LEFT, padx=5)
+
+# Button frame
+button_frame = tk.Frame(root)
+button_frame.pack(pady=5)
+
+# Button to save the image
+save_button = tk.Button(button_frame, text='Save PNG', command=save_image)
+save_button.pack(side=tk.LEFT, padx=5)
+
+# Add a regenerate button to create a new random pattern
+regenerate_button = tk.Button(button_frame, text='Regenerate Pattern', command=update_preview)
+regenerate_button.pack(side=tk.LEFT, padx=5)
+
+# Set initial mode button states
+update_mode_buttons()
+
+# Initial preview update
+update_preview()
+
+# Start the GUI loop
+root.mainloop() (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[135:209]
+==imagebackground:[121:200]
+    except Exception as e:
+        messagebox.showerror("Save Error", f"Failed to save image: {e}")
+
+# Mode switching functions
+def set_mode_linear():
+    global current_mode
+    current_mode = 'linear'
+    spacing_scale.set(10)  # Lower density for linear pattern by default
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_random():
+    global current_mode
+    current_mode = 'random'
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_static():
+    global current_mode
+    current_mode = 'static'
+    update_mode_buttons()
+    update_preview()
+
+def update_mode_buttons():
+    # Update button appearance based on current mode
+    linear_button.config(relief=tk.SUNKEN if current_mode == 'linear' else tk.RAISED)
+    random_button.config(relief=tk.SUNKEN if current_mode == 'random' else tk.RAISED)
+    static_button.config(relief=tk.SUNKEN if current_mode == 'static' else tk.RAISED)
+
+# Create the main window
+root = tk.Tk()
+root.title("Schlieren Background Generator")
+
+# Create a canvas for preview (make it expandable)
+canvas = tk.Canvas(root, width=image_size[0], height=image_size[1], bg='white')
+canvas.pack(fill=tk.BOTH, expand=True)
+
+# Bind canvas resize event to update preview
+def on_canvas_resize(event):
+    update_preview()
+
+canvas.bind("<Configure>", on_canvas_resize)
+
+# Create a frame for mode selection
+mode_frame = tk.Frame(root)
+mode_frame.pack(pady=5)
+
+# Mode selection buttons
+linear_button = tk.Button(mode_frame, text='Linear Pattern', command=set_mode_linear)
+linear_button.pack(side=tk.LEFT, padx=5)
+
+random_button = tk.Button(mode_frame, text='Random Pattern', command=set_mode_random)
+random_button.pack(side=tk.LEFT, padx=5)
+
+static_button = tk.Button(mode_frame, text='Static Pattern', command=set_mode_static)
+static_button.pack(side=tk.LEFT, padx=5)
+
+# Create a frame for controls
+control_frame = tk.Frame(root)
+control_frame.pack(pady=5)
+
+# Slider for dot size
+dot_size_scale = tk.Scale(control_frame, from_=1, to=10, orient=tk.HORIZONTAL, label='Dot Size',
+                          resolution=1, length=300, command=update_preview)
+dot_size_scale.set(initial_max_dot_size)
+dot_size_scale.pack(side=tk.LEFT)
+
+# Slider for spacing/density
+spacing_scale = tk.Scale(control_frame, from_=1, to=100, orient=tk.HORIZONTAL,
+                         label='Density (dots per sq. inch)',
+                         resolution=1, length=300, command=update_preview)
+spacing_scale.set(initial_density)
+spacing_scale.pack(side=tk.LEFT)
+
+# Create a frame for resolution settings
+resolution_frame = tk.Frame(root)
+resolution_frame.pack(pady=5)
+
+# Width input (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[153:196]
+==test3:[153:196]
+    except ValueError as e:
+        messagebox.showerror("Invalid Input", f"Please enter valid numbers: {e}")
+        return
+
+    file_path = filedialog.asksaveasfilename(
+        defaultextension=".png",
+        filetypes=[("PNG files", "*.png"), ("All files", "*.*")],
+        initialdir=os.path.expanduser("~"),
+        title="Save Schlieren Background"
+    )
+
+    if not file_path:
+        return
+
+    img = Image.new('RGB', (width, height), 'white')
+    draw = ImageDraw.Draw(img)
+    output_area_sq_inch = paper_width_inch * paper_height_inch
+    size_scale_factor = min(width / image_size[0], height / image_size[1])
+    scaled_dot_size = max(1, int(dot_size * size_scale_factor))
+
+    # Track placed dots
+    placed_dots = 0
+    if current_mode == 'linear':
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
+        spacing_px = max(1, int(dpi / linear_dpi))
+        for x in range(0, width, spacing_px):
+            for y in range(0, height, spacing_px):
+                draw.ellipse((x - scaled_dot_size, y - scaled_dot_size,
+                              x + scaled_dot_size, y + scaled_dot_size), fill='black')
+                placed_dots += 1
+    elif current_mode == 'linear-square':
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
+        spacing_px = max(1, int(dpi / linear_dpi))
+        for x in range(0, width, spacing_px):
+            for y in range(0, height, spacing_px):
+                half_size = scaled_dot_size
+                draw.rectangle((x - half_size, y - half_size,
+                               x + half_size, y + half_size), fill='black')
+                placed_dots += 1
+    elif current_mode == 'random-square':
+        num_dots = int(dots_per_inch * output_area_sq_inch)
+        placed_dots = num_dots
+        for _ in range(num_dots): (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[374:418]
+==test3:[376:420]
+paper_frame = tk.Frame(root)
+paper_frame.pack(pady=5)
+
+tk.Label(paper_frame, text="Paper Width (in):").pack(side=tk.LEFT)
+paper_width_var = tk.StringVar(value="6.4")
+paper_width_entry = tk.Entry(paper_frame, textvariable=paper_width_var, width=6)
+paper_width_entry.pack(side=tk.LEFT, padx=5)
+paper_width_entry.bind("<KeyRelease>", update_output_dimensions)
+
+tk.Label(paper_frame, text="Paper Height (in):").pack(side=tk.LEFT)
+paper_height_var = tk.StringVar(value="3.6")
+paper_height_entry = tk.Entry(paper_frame, textvariable=paper_height_var, width=6)
+paper_height_entry.pack(side=tk.LEFT, padx=5)
+paper_height_entry.bind("<KeyRelease>", update_output_dimensions)
+
+# Create a frame for resolution settings
+resolution_frame = tk.Frame(root)
+resolution_frame.pack(pady=5)
+
+tk.Label(resolution_frame, text="Output Width (px):").pack(side=tk.LEFT)
+width_var = tk.StringVar(value=str(output_width))
+width_entry = tk.Entry(resolution_frame, textvariable=width_var, width=6)
+width_entry.pack(side=tk.LEFT, padx=5)
+
+tk.Label(resolution_frame, text="Output Height (px):").pack(side=tk.LEFT)
+height_var = tk.StringVar(value=str(output_height))
+height_entry = tk.Entry(resolution_frame, textvariable=height_var, width=6)
+height_entry.pack(side=tk.LEFT, padx=5)
+
+# Button frame
+button_frame = tk.Frame(root)
+button_frame.pack(pady=5)
+
+save_button = tk.Button(button_frame, text='Save PNG', command=save_image)
+save_button.pack(side=tk.LEFT, padx=5)
+regenerate_button = tk.Button(button_frame, text='Regenerate Pattern', command=update_preview)
+regenerate_button.pack(side=tk.LEFT, padx=5)
+
+# Initial calls
+update_mode_buttons()
+update_output_dimensions()  # Set initial output dimensions based on paper size
+update_preview()
+
+root.mainloop() (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[102:134]
+==testbackgroundcode:[110:143]
+    size_scale_factor = min(width / image_size[0], height / image_size[1])
+    scaled_dot_size = max(1, int(dot_size * size_scale_factor))
+
+    if current_mode == 'linear':
+        # Fixed: use sqrt for true dots per sq inch
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
+        spacing_px = max(1, int(DPI / linear_dpi))
+        for x in range(0, width, spacing_px):
+            for y in range(0, height, spacing_px):
+                draw.ellipse((x - scaled_dot_size, y - scaled_dot_size,
+                              x + scaled_dot_size, y + scaled_dot_size), fill='black')
+    elif current_mode == 'static':
+        threshold = dots_per_inch / 100
+        pixels = img.load()
+        for x in range(width):
+            for y in range(height):
+                if random.random() < threshold:
+                    pixels[x, y] = (0, 0, 0)
+    else:  # 'random'
+        num_dots = int(dots_per_inch * output_area_sq_inch)
+        for _ in range(num_dots):
+            x = random.randint(0, width)
+            y = random.randint(0, height)
+            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+            draw.ellipse((x - current_dot_size, y - current_dot_size,
+                          x + current_dot_size, y + current_dot_size), fill='black')
+
+    # New: Quantify dots before saving
+    dot_count = count_dots(img)
+    density = dot_count / output_area_sq_inch if output_area_sq_inch > 0 else 0
+
+    try:
+        img.save(file_path) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[36:61]
+==test3:[27:52]
+    preview_width = canvas.winfo_width()
+    preview_height = canvas.winfo_height()
+    image_size[0] = preview_width
+    image_size[1] = preview_height
+
+    preview_area_sq_inch = (preview_width / dpi) * (preview_height / dpi)
+    num_dots = int(dots_per_inch * preview_area_sq_inch)
+
+    if current_mode == 'linear':
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
+        spacing_px = max(1, int(dpi / linear_dpi))
+        for x in range(0, preview_width, spacing_px):
+            for y in range(0, preview_height, spacing_px):
+                canvas.create_oval(x - dot_size, y - dot_size,
+                                   x + dot_size, y + dot_size, fill='black')
+    elif current_mode == 'linear-square':
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
+        spacing_px = max(1, int(dpi / linear_dpi))
+        for x in range(0, preview_width, spacing_px):
+            for y in range(0, preview_height, spacing_px):
+                half_size = dot_size
+                canvas.create_rectangle(x - half_size, y - half_size,
+                                      x + half_size, y + half_size, fill='black')
+    elif current_mode == 'random-square':
+        for _ in range(num_dots): (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[108:134]
+==test2backgroundcode:[48:74]
+        for x in range(0, width, spacing_px):
+            for y in range(0, height, spacing_px):
+                draw.ellipse((x - scaled_dot_size, y - scaled_dot_size,
+                              x + scaled_dot_size, y + scaled_dot_size), fill='black')
+    elif current_mode == 'static':
+        threshold = dots_per_inch / 100
+        pixels = img.load()
+        for x in range(width):
+            for y in range(height):
+                if random.random() < threshold:
+                    pixels[x, y] = (0, 0, 0)
+    else:  # 'random'
+        num_dots = int(dots_per_inch * output_area_sq_inch)
+        for _ in range(num_dots):
+            x = random.randint(0, width)
+            y = random.randint(0, height)
+            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+            draw.ellipse((x - current_dot_size, y - current_dot_size,
+                          x + current_dot_size, y + current_dot_size), fill='black')
+
+    # Quantify dots
+    dot_count = count_dots(img)
+    density = dot_count / output_area_sq_inch if output_area_sq_inch > 0 else 0
+
+    try:
+        img.save(file_path) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==imagebackground:[34:61]
+==testbackgroundcode:[42:70]
+        for x in range(0, preview_width, spacing_px):
+            for y in range(0, preview_height, spacing_px):
+                canvas.create_oval(x - dot_size, y - dot_size,
+                                   x + dot_size, y + dot_size, fill='black')
+    elif current_mode == 'static':
+        # Static pattern: density as percent black pixels (unchanged, but we'll quantify blobs later)
+        threshold = dots_per_inch / 100
+        static_img = Image.new('RGB', (preview_width, preview_height), 'white')
+        pixels = static_img.load()
+        for x in range(preview_width):
+            for y in range(preview_height):
+                if random.random() < threshold:
+                    pixels[x, y] = (0, 0, 0)
+        static_photo = ImageTk.PhotoImage(static_img)
+        global preview_image
+        preview_image = static_photo
+        canvas.create_image(0, 0, image=preview_image, anchor=tk.NW)
+    else:  # 'random'
+        for _ in range(num_dots):
+            x = random.randint(0, preview_width)
+            y = random.randint(0, preview_height)
+            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+                               x + current_dot_size, y + current_dot_size, fill='black')
+
+# New function: Count distinct black dots (blobs) in a PIL Image
+def count_dots(img):
+    # Convert to grayscale numpy array (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==imagebackground:[61:90]
+==testbackgroundcode:[80:109]
+    dot_size = dot_size_scale.get()
+    dots_per_inch = spacing_scale.get()
+
+    # Get output dimensions from entry fields
+    try:
+        width = int(width_entry.get())
+        height = int(height_entry.get())
+        if width <= 0 or height <= 0:
+            raise ValueError("Dimensions must be positive")
+    except ValueError as e:
+        messagebox.showerror("Invalid Dimensions", f"Please enter valid dimensions: {e}")
+        return
+
+    # Open file dialog to get save location
+    file_path = filedialog.asksaveasfilename(
+        defaultextension=".png",
+        filetypes=[("PNG files", "*.png"), ("All files", "*.*")],
+        initialdir=os.path.expanduser("~"),
+        title="Save Schlieren Background"
+    )
+
+    if not file_path:  # User cancelled
+        return
+
+    # Create image with specified dimensions
+    img = Image.new('RGB', (width, height), 'white')
+    draw = ImageDraw.Draw(img)
+
+    # Calculate output area in square inches (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[108:129]
+==imagebackground:[98:118]
+        for x in range(0, width, spacing_px):
+            for y in range(0, height, spacing_px):
+                draw.ellipse((x - scaled_dot_size, y - scaled_dot_size,
+                              x + scaled_dot_size, y + scaled_dot_size), fill='black')
+    elif current_mode == 'static':
+        threshold = dots_per_inch / 100
+        pixels = img.load()
+        for x in range(width):
+            for y in range(height):
+                if random.random() < threshold:
+                    pixels[x, y] = (0, 0, 0)
+    else:  # 'random'
+        num_dots = int(dots_per_inch * output_area_sq_inch)
+        for _ in range(num_dots):
+            x = random.randint(0, width)
+            y = random.randint(0, height)
+            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+            draw.ellipse((x - current_dot_size, y - current_dot_size,
+                         x + current_dot_size, y + current_dot_size), fill='black')
+ (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[52:77]
+==testbackgroundcode:[58:87]
+        canvas.create_image(0, 0, image=preview_image, anchor=tk.NW)
+    else:  # 'random'
+        for _ in range(num_dots):
+            x = random.randint(0, preview_width)
+            y = random.randint(0, preview_height)
+            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+                               x + current_dot_size, y + current_dot_size, fill='black')
+
+# New function: Count distinct black dots (blobs) in a PIL Image
+def count_dots(img):
+    # Convert to grayscale numpy array
+    arr = np.array(img.convert('L'))
+    # Threshold to binary (black blobs: assume <128 is black, 255 white)
+    binary = arr < 128
+    # Label connected components (8-connectivity by default)
+    labels, num_labels = ndimage.label(binary)
+    # num_labels is the count of distinct blobs (dots)
+    return num_labels
+
+# Function to save the image as PNG
+def save_image():
+    dot_size = dot_size_scale.get()
+    dots_per_inch = spacing_scale.get()
+
+    # Get output dimensions from entry fields
+    try:
+        width = int(width_entry.get())
+        height = int(height_entry.get()) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[153:174]
+==finalbackgroundcode:[81:105]
+    except ValueError as e:
+        messagebox.showerror("Invalid Input", f"Please enter valid numbers: {e}")
+        return
+
+    # Open file dialog
+    file_path = filedialog.asksaveasfilename(
+        defaultextension=".png",
+        filetypes=[("PNG files", "*.png"), ("All files", "*.*")],
+        initialdir=os.path.expanduser("~"),
+        title="Save Schlieren Background"
+    )
+
+    if not file_path:
+        return
+
+    # Create image
+    img = Image.new('RGB', (width, height), 'white')
+    draw = ImageDraw.Draw(img)
+
+    # Use paper size for density calculation
+    output_area_sq_inch = paper_width_inch * paper_height_inch
+    size_scale_factor = min(width / image_size[0], height / image_size[1])
+    scaled_dot_size = max(1, int(dot_size * size_scale_factor))
+ (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[83:107]
+==test2backgroundcode:[23:47]
+        return
+
+    # Open file dialog
+    file_path = filedialog.asksaveasfilename(
+        defaultextension=".png",
+        filetypes=[("PNG files", "*.png"), ("All files", "*.*")],
+        initialdir=os.path.expanduser("~"),
+        title="Save Schlieren Background"
+    )
+
+    if not file_path:
+        return
+
+    # Create image
+    img = Image.new('RGB', (width, height), 'white')
+    draw = ImageDraw.Draw(img)
+
+    # Use paper size for density calculation
+    output_area_sq_inch = paper_width_inch * paper_height_inch
+    size_scale_factor = min(width / image_size[0], height / image_size[1])
+    scaled_dot_size = max(1, int(dot_size * size_scale_factor))
+
+    if current_mode == 'linear':
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1 (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[34:51]
+==testbackgroundcode:[36:55]
+    num_dots = int(dots_per_inch * preview_area_sq_inch)
+
+    if current_mode == 'linear':
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
+        spacing_px = max(1, int(DPI / linear_dpi))
+        for x in range(0, preview_width, spacing_px):
+            for y in range(0, preview_height, spacing_px):
+                canvas.create_oval(x - dot_size, y - dot_size,
+                                   x + dot_size, y + dot_size, fill='black')
+    elif current_mode == 'static':
+        threshold = dots_per_inch / 100
+        static_img = Image.new('RGB', (preview_width, preview_height), 'white')
+        pixels = static_img.load()
+        for x in range(preview_width):
+            for y in range(preview_height):
+                if random.random() < threshold:
+                    pixels[x, y] = (0, 0, 0) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[45:63]
+==test3:[89:106]
+        static_img = Image.new('RGB', (preview_width, preview_height), 'white')
+        pixels = static_img.load()
+        for x in range(preview_width):
+            for y in range(preview_height):
+                if random.random() < threshold:
+                    pixels[x, y] = (0, 0, 0)
+        preview_image = ImageTk.PhotoImage(static_img)
+        canvas.create_image(0, 0, image=preview_image, anchor=tk.NW)
+    else:  # 'random'
+        for _ in range(num_dots):
+            x = random.randint(0, preview_width)
+            y = random.randint(0, preview_height)
+            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+                               x + current_dot_size, y + current_dot_size, fill='black')
+
+    # Update output dimensions based on paper size and printer DPI (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[155:174]
+==test2backgroundcode:[23:45]
+        return
+
+    file_path = filedialog.asksaveasfilename(
+        defaultextension=".png",
+        filetypes=[("PNG files", "*.png"), ("All files", "*.*")],
+        initialdir=os.path.expanduser("~"),
+        title="Save Schlieren Background"
+    )
+
+    if not file_path:
+        return
+
+    img = Image.new('RGB', (width, height), 'white')
+    draw = ImageDraw.Draw(img)
+    output_area_sq_inch = paper_width_inch * paper_height_inch
+    size_scale_factor = min(width / image_size[0], height / image_size[1])
+    scaled_dot_size = max(1, int(dot_size * size_scale_factor))
+
+    # Track placed dots (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[39:51]
+==imagebackground:[34:47]
+        for x in range(0, preview_width, spacing_px):
+            for y in range(0, preview_height, spacing_px):
+                canvas.create_oval(x - dot_size, y - dot_size,
+                                  x + dot_size, y + dot_size, fill='black')
+    elif current_mode == 'static':
+        # Static pattern: density as percent black pixels
+        threshold = dots_per_inch / 100
+        static_img = Image.new('RGB', (preview_width, preview_height), 'white')
+        pixels = static_img.load()
+        for x in range(preview_width):
+            for y in range(preview_height):
+                if random.random() < threshold:
+                    pixels[x, y] = (0, 0, 0) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[155:169]
+==imagebackground:[72:90]
+        return
+
+    file_path = filedialog.asksaveasfilename(
+        defaultextension=".png",
+        filetypes=[("PNG files", "*.png"), ("All files", "*.*")],
+        initialdir=os.path.expanduser("~"),
+        title="Save Schlieren Background"
+    )
+
+    if not file_path:
+        return
+
+    img = Image.new('RGB', (width, height), 'white')
+    draw = ImageDraw.Draw(img) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[83:101]
+==testbackgroundcode:[91:109]
+        return
+
+    # Open file dialog
+    file_path = filedialog.asksaveasfilename(
+        defaultextension=".png",
+        filetypes=[("PNG files", "*.png"), ("All files", "*.*")],
+        initialdir=os.path.expanduser("~"),
+        title="Save Schlieren Background"
+    )
+
+    if not file_path:
+        return
+
+    # Create image
+    img = Image.new('RGB', (width, height), 'white')
+    draw = ImageDraw.Draw(img)
+
+    # Use paper size for density calculation (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[390:404]
+==finalbackgroundcode:[205:221]
+resolution_frame = tk.Frame(root)
+resolution_frame.pack(pady=5)
+
+# Pixel width input
+tk.Label(resolution_frame, text="Output Width (px):").pack(side=tk.LEFT)
+width_var = tk.StringVar(value=str(output_width))
+width_entry = tk.Entry(resolution_frame, textvariable=width_var, width=6)
+width_entry.pack(side=tk.LEFT, padx=5)
+
+# Pixel height input
+tk.Label(resolution_frame, text="Output Height (px):").pack(side=tk.LEFT)
+height_var = tk.StringVar(value=str(output_height))
+height_entry = tk.Entry(resolution_frame, textvariable=height_var, width=6)
+height_entry.pack(side=tk.LEFT, padx=5)
+
+# Paper width input (new) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[399:414]
+==imagebackground:[207:227]
+height_var = tk.StringVar(value=str(output_height))  # Default 1080
+height_entry = tk.Entry(resolution_frame, textvariable=height_var, width=6)
+height_entry.pack(side=tk.LEFT, padx=5)
+
+# Button frame
+button_frame = tk.Frame(root)
+button_frame.pack(pady=5)
+
+# Button to save the image
+save_button = tk.Button(button_frame, text='Save PNG', command=save_image)
+save_button.pack(side=tk.LEFT, padx=5)
+
+# Add a regenerate button to create a new random pattern
+regenerate_button = tk.Button(button_frame, text='Regenerate Pattern', command=update_preview)
+regenerate_button.pack(side=tk.LEFT, padx=5)
+
+# Set initial mode button states
+update_mode_buttons()
+
+# Initial preview update (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==test3:[401:416]
+==testbackgroundcode:[230:250]
+height_var = tk.StringVar(value=str(output_height))
+height_entry = tk.Entry(resolution_frame, textvariable=height_var, width=6)
+height_entry.pack(side=tk.LEFT, padx=5)
+
+# Button frame
+button_frame = tk.Frame(root)
+button_frame.pack(pady=5)
+
+save_button = tk.Button(button_frame, text='Save PNG', command=save_image)
+save_button.pack(side=tk.LEFT, padx=5)
+regenerate_button = tk.Button(button_frame, text='Regenerate Pattern', command=update_preview)
+regenerate_button.pack(side=tk.LEFT, padx=5)
+
+# Initial calls
+update_mode_buttons() (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[308:325]
+==finalbackgroundcode:[161:181]
+    static_button.config(relief=tk.SUNKEN if current_mode == 'static' else tk.RAISED)
+
+# GUI setup
+root = tk.Tk()
+root.title("Schlieren Background Generator")
+
+canvas = tk.Canvas(root, width=image_size[0], height=image_size[1], bg='white')
+canvas.pack(fill=tk.BOTH, expand=True)
+
+def on_canvas_resize(event):
+    update_preview()
+canvas.bind("<Configure>", on_canvas_resize)
+
+mode_frame = tk.Frame(root)
+mode_frame.pack(pady=5)
+
+# First row of mode buttons (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[126:143]
+==test3:[118:134]
+        width_var.set(str(new_width))
+        height_var.set(str(new_height))
+    except ValueError:
+        pass  # Silently ignore invalid input
+
+# Count distinct black dots
+def count_dots(img):
+    arr = np.array(img.convert('L'))
+    binary = arr < 128
+    labels, num_labels = ndimage.label(binary)
+    return num_labels
+
+# Save image
+def save_image():
+    dot_size = dot_size_scale.get()
+
+    # Get values from entry fields (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[233:250]
+==imagebackground:[212:231]
+button_frame = tk.Frame(root)
+button_frame.pack(pady=5)
+
+# Save and regenerate buttons
+save_button = tk.Button(button_frame, text='Save PNG', command=save_image)
+save_button.pack(side=tk.LEFT, padx=5)
+regenerate_button = tk.Button(button_frame, text='Regenerate Pattern', command=update_preview)
+regenerate_button.pack(side=tk.LEFT, padx=5)
+
+# Initialize mode buttons
+update_mode_buttons()
+
+# Initial preview
+update_preview()
+
+# Start GUI
+root.mainloop() (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==imagebackground:[148:169]
+==test3:[308:325]
+    static_button.config(relief=tk.SUNKEN if current_mode == 'static' else tk.RAISED)
+
+# GUI setup
+root = tk.Tk()
+root.title("Schlieren Background Generator")
+
+canvas = tk.Canvas(root, width=image_size[0], height=image_size[1], bg='white')
+canvas.pack(fill=tk.BOTH, expand=True)
+
+def on_canvas_resize(event):
+    update_preview()
+canvas.bind("<Configure>", on_canvas_resize)
+
+mode_frame = tk.Frame(root)
+mode_frame.pack(pady=5)
+
+# First row of mode buttons (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[52:63]
+==imagebackground:[50:61]
+        canvas.create_image(0, 0, image=preview_image, anchor=tk.NW)
+    else:  # 'random'
+        for _ in range(num_dots):
+            x = random.randint(0, preview_width)
+            y = random.randint(0, preview_height)
+            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+                               x + current_dot_size, y + current_dot_size, fill='black')
+
+# Function to count distinct black dots (blobs)
+def count_dots(img): (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[221:233]
+==test2backgroundcode:[85:97]
+tk.Label(resolution_frame, text="Paper Width (in):").pack(side=tk.LEFT)
+paper_width_var = tk.StringVar(value="6.4")  # Default: matches 1920/300
+paper_width_entry = tk.Entry(resolution_frame, textvariable=paper_width_var, width=6)
+paper_width_entry.pack(side=tk.LEFT, padx=5)
+
+# Paper height input (in inches)
+tk.Label(resolution_frame, text="Paper Height (in):").pack(side=tk.LEFT)
+paper_height_var = tk.StringVar(value="3.6")  # Default: matches 1080/300
+paper_height_entry = tk.Entry(resolution_frame, textvariable=paper_height_var, width=6)
+paper_height_entry.pack(side=tk.LEFT, padx=5)
+
+# DPI input (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==test3:[96:106]
+==testbackgroundcode:[58:70]
+        canvas.create_image(0, 0, image=preview_image, anchor=tk.NW)
+    else:  # 'random'
+        for _ in range(num_dots):
+            x = random.randint(0, preview_width)
+            y = random.randint(0, preview_height)
+            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+                               x + current_dot_size, y + current_dot_size, fill='black')
+
+# New function: Count distinct black dots (blobs) in a PIL Image
+def count_dots(img):
+    # Convert to grayscale numpy array (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[275:286]
+==finalbackgroundcode:[143:154]
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_random():
+    global current_mode
+    current_mode = 'random'
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_random_square():
+    global current_mode (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[293:304]
+==finalbackgroundcode:[149:160]
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_static():
+    global current_mode
+    current_mode = 'static'
+    update_mode_buttons()
+    update_preview()
+
+def update_mode_buttons():
+    linear_button.config(relief=tk.SUNKEN if current_mode == 'linear' else tk.RAISED) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[344:355]
+==finalbackgroundcode:[186:198]
+static_button.pack(side=tk.LEFT, padx=5)
+
+# Control frame for sliders
+control_frame = tk.Frame(root)
+control_frame.pack(pady=5)
+
+# Sliders
+dot_size_scale = tk.Scale(control_frame, from_=1, to=10, orient=tk.HORIZONTAL, label='Dot Size',
+                          resolution=1, length=300, command=update_preview)
+dot_size_scale.set(initial_max_dot_size)
+dot_size_scale.pack(side=tk.LEFT)
+ (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[404:414]
+==finalbackgroundcode:[233:246]
+button_frame = tk.Frame(root)
+button_frame.pack(pady=5)
+
+# Save and regenerate buttons
+save_button = tk.Button(button_frame, text='Save PNG', command=save_image)
+save_button.pack(side=tk.LEFT, padx=5)
+regenerate_button = tk.Button(button_frame, text='Regenerate Pattern', command=update_preview)
+regenerate_button.pack(side=tk.LEFT, padx=5)
+
+# Initialize mode buttons
+update_mode_buttons()
+
+# Initial preview (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[175:182]
+==test2backgroundcode:[45:52]
+    if current_mode == 'linear':
+        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
+        spacing_px = max(1, int(dpi / linear_dpi))
+        for x in range(0, width, spacing_px):
+            for y in range(0, height, spacing_px):
+                draw.ellipse((x - scaled_dot_size, y - scaled_dot_size,
+                              x + scaled_dot_size, y + scaled_dot_size), fill='black') (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[14:24]
+==test3:[14:24]
+image_size = [960, 540]
+output_width = 1920
+output_height = 1080
+current_mode = 'random'
+preview_image = None
+
+# Update preview
+def update_preview(val=None):
+    global preview_image
+    canvas.delete('all') (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[65:75]
+==test3:[56:68]
+            canvas.create_rectangle(x - half_size, y - half_size,
+                                  x + half_size, y + half_size, fill='black')
+    elif current_mode == 'multi-size':
+        # Dots with 3 different sizes (small, medium, large)
+        small_size = max(1, dot_size - 2)
+        medium_size = dot_size
+        large_size = dot_size + 2
+
+        # Distribute dots among three size categories, handling remainder
+        dots_per_size = num_dots // 3 (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[24:33]
+==imagebackground:[19:28]
+    canvas.delete('all')
+    dot_size = dot_size_scale.get()
+    dots_per_inch = spacing_scale.get()
+    preview_width = canvas.winfo_width()
+    preview_height = canvas.winfo_height()
+    image_size[0] = preview_width
+    image_size[1] = preview_height
+
+    # Scale density to preview area (in inches at DPI) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[74:81]
+==test3:[138:146]
+    try:
+        width = int(width_entry.get())
+        height = int(height_entry.get())
+        paper_width_inch = float(paper_width_entry.get())
+        paper_height_inch = float(paper_height_entry.get())
+        if width <= 0 or height <= 0 or paper_width_inch <= 0 or paper_height_inch <= 0:
+            raise ValueError("Dimensions and paper size must be positive") (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==imagebackground:[129:140]
+==test3:[275:286]
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_random():
+    global current_mode
+    current_mode = 'random'
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_random_square():
+    global current_mode (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==imagebackground:[135:147]
+==test3:[293:304]
+    update_mode_buttons()
+    update_preview()
+
+def set_mode_static():
+    global current_mode
+    current_mode = 'static'
+    update_mode_buttons()
+    update_preview()
+
+def update_mode_buttons():
+    # Update button appearance based on current mode
+    linear_button.config(relief=tk.SUNKEN if current_mode == 'linear' else tk.RAISED) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==imagebackground:[176:189]
+==test3:[344:355]
+static_button.pack(side=tk.LEFT, padx=5)
+
+control_frame = tk.Frame(root)
+control_frame.pack(pady=5)
+
+dot_size_scale = tk.Scale(control_frame, from_=1, to=10, orient=tk.HORIZONTAL, label='Dot Size',
+                          resolution=1, length=300, command=update_preview)
+dot_size_scale.set(initial_max_dot_size)
+dot_size_scale.pack(side=tk.LEFT)
+
+# Add DPI slider to control_frame (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[200:208]
+==test3:[200:210]
+            draw.rectangle((x - half_size, y - half_size,
+                           x + half_size, y + half_size), fill='black')
+    elif current_mode == 'multi-size':
+        num_dots = int(dots_per_inch * output_area_sq_inch)
+        placed_dots = num_dots
+
+        # Distribute dots among three size categories
+        dots_per_size = num_dots // 3
+
+        # Small dots (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[246:256]
+==test3:[248:257]
+            draw.ellipse((x - current_dot_size, y - current_dot_size,
+                          x + current_dot_size, y + current_dot_size), fill='black')
+
+    # Quantify dots
+    actual_dot_count = count_dots(img)
+    intended_density = placed_dots / output_area_sq_inch if output_area_sq_inch > 0 else 0
+    actual_density = actual_dot_count / output_area_sq_inch if output_area_sq_inch > 0 else 0
+
+    try:
+        # Save with DPI information embedded in the image metadata (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[16:27]
+==test3:[17:26]
+current_mode = 'random'  # Visualization mode: 'random', 'linear', 'static'
+
+# Ensure preview_image is global to prevent garbage collection
+preview_image = None
+
+# Function to update the preview on the canvas
+def update_preview(val=None):  # val unused but required for Scale
+    global preview_image
+    canvas.delete('all')
+    dot_size = dot_size_scale.get()
+    dots_per_inch = spacing_scale.get() (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[63:74]
+==test3:[126:135]
+    arr = np.array(img.convert('L'))
+    binary = arr < 128  # Black pixels < 128, white = 255
+    labels, num_labels = ndimage.label(binary)
+    return num_labels
+
+# Function to save the image as PNG
+def save_image():
+    dot_size = dot_size_scale.get()
+    dots_per_inch = spacing_scale.get()
+
+    # Get pixel dimensions and paper size (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[121:129]
+==test3:[244:252]
+        for _ in range(num_dots):
+            x = random.randint(0, width)
+            y = random.randint(0, height)
+            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+            draw.ellipse((x - current_dot_size, y - current_dot_size,
+                          x + current_dot_size, y + current_dot_size), fill='black')
+
+    # Quantify dots (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==imagebackground:[41:47]
+==test3:[89:95]
+        static_img = Image.new('RGB', (preview_width, preview_height), 'white')
+        pixels = static_img.load()
+        for x in range(preview_width):
+            for y in range(preview_height):
+                if random.random() < threshold:
+                    pixels[x, y] = (0, 0, 0) (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==imagebackground:[8:19]
+==testbackgroundcode:[10:20]
+initial_max_dot_size = 5
+initial_density = 50
+image_size = [960, 540]  # Use a mutable list for dynamic resizing
+output_width = 1920
+output_height = 1080
+
+# Visualization mode - 'random' (default), 'linear', 'static'
+current_mode = 'random'
+
+# Function to update the preview on the canvas
+def update_preview(val=None):  # val is unused but required for Scale command (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[133:143]
+==finalbackgroundcode:[63:71]
+    arr = np.array(img.convert('L'))
+    binary = arr < 128  # Black pixels < 128, white = 255
+    labels, num_labels = ndimage.label(binary)
+    return num_labels
+
+# Function to save the image as PNG
+def save_image():
+    dot_size = dot_size_scale.get() (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==OperationalCode:[95:101]
+==test3:[85:90]
+            canvas.create_oval(x - large_size, y - large_size,
+                              x + large_size, y + large_size, fill='black')
+    elif current_mode == 'static':
+        threshold = dots_per_inch / (dpi * dpi)  # Use slider DPI
+        static_img = Image.new('RGB', (preview_width, preview_height), 'white') (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[10:15]
+==imagebackground:[8:15]
+initial_max_dot_size = 5
+initial_density = 50
+image_size = [960, 540]  # Use a mutable list for dynamic resizing
+output_width = 1920
+output_height = 1080
+
+# Visualization mode - 'random' (default), 'linear', 'static' (duplicate-code)
+Test codes/testbackgroundcode.py:1:0: R0801: Similar lines in 2 files
+==finalbackgroundcode:[70:77]
+==imagebackground:[61:68]
+    dot_size = dot_size_scale.get()
+    dots_per_inch = spacing_scale.get()
+
+    # Get pixel dimensions and paper size
+    try:
+        width = int(width_entry.get())
+        height = int(height_entry.get()) (duplicate-code)
+
+-----------------------------------
+Your code has been rated at 5.08/10
