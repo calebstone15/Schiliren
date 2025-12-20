@@ -1,0 +1,57 @@
+Test codes/test3.py
+    F 133:0 save_image - D
+    F 22:0 update_preview - C
+    F 303:0 update_mode_buttons - B
+    F 110:0 update_output_dimensions - A
+    F 126:0 count_dots - A
+    F 267:0 set_mode_linear - A
+    F 273:0 set_mode_linear_square - A
+    F 279:0 set_mode_random - A
+    F 285:0 set_mode_random_square - A
+    F 291:0 set_mode_multi_size - A
+    F 297:0 set_mode_static - A
+    F 318:0 on_canvas_resize - A
+Test codes/test2backgroundcode.py
+    F 9:0 save_image - C
+Test codes/finalbackgroundcode.py
+    F 70:0 save_image - C
+    F 23:0 update_preview - B
+    F 159:0 update_mode_buttons - A
+    F 63:0 count_dots - A
+    F 140:0 set_mode_linear - A
+    F 147:0 set_mode_random - A
+    F 153:0 set_mode_static - A
+    F 173:0 on_canvas_resize - A
+Test codes/testbackgroundcode.py
+    F 80:0 save_image - C
+    F 24:0 update_preview - B
+    F 168:0 update_mode_buttons - A
+    F 69:0 count_dots - A
+    F 149:0 set_mode_linear - A
+    F 156:0 set_mode_random - A
+    F 162:0 set_mode_static - A
+    F 183:0 on_canvas_resize - A
+Test codes/OperationalCode.py
+    F 140:0 save_image - D
+    F 22:0 update_preview - C
+    F 303:0 update_mode_buttons - B
+    F 118:0 update_output_dimensions - A
+    F 133:0 count_dots - A
+    F 267:0 set_mode_linear - A
+    F 273:0 set_mode_linear_square - A
+    F 279:0 set_mode_random - A
+    F 285:0 set_mode_random_square - A
+    F 291:0 set_mode_multi_size - A
+    F 297:0 set_mode_static - A
+    F 318:0 on_canvas_resize - A
+Test codes/imagebackground.py
+    F 61:0 save_image - C
+    F 19:0 update_preview - B
+    F 145:0 update_mode_buttons - A
+    F 126:0 set_mode_linear - A
+    F 133:0 set_mode_random - A
+    F 139:0 set_mode_static - A
+    F 160:0 on_canvas_resize - A
+
+48 blocks (classes, functions, methods) analyzed.
+Average complexity: B (5.333333333333333)

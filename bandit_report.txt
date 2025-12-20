@@ -1,0 +1,816 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.12
+Run started:2025-12-20 22:01:27.580898+00:00
+
+Test results:
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:62:31
+61	        for _ in range(num_dots):
+62	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+63	            half_size = current_dot_size
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:64:16
+63	            half_size = current_dot_size
+64	            x = random.randint(half_size, preview_width - half_size)
+65	            y = random.randint(half_size, preview_height - half_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:65:16
+64	            x = random.randint(half_size, preview_width - half_size)
+65	            y = random.randint(half_size, preview_height - half_size)
+66	            canvas.create_rectangle(x - half_size, y - half_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:80:16
+79	        for _ in range(dots_per_size + (1 if remainder > 0 else 0)):
+80	            x = random.randint(small_size, preview_width - small_size)
+81	            y = random.randint(small_size, preview_height - small_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:81:16
+80	            x = random.randint(small_size, preview_width - small_size)
+81	            y = random.randint(small_size, preview_height - small_size)
+82	            canvas.create_oval(x - small_size, y - small_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:87:16
+86	        for _ in range(dots_per_size + (1 if remainder > 1 else 0)):
+87	            x = random.randint(medium_size, preview_width - medium_size)
+88	            y = random.randint(medium_size, preview_height - medium_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:88:16
+87	            x = random.randint(medium_size, preview_width - medium_size)
+88	            y = random.randint(medium_size, preview_height - medium_size)
+89	            canvas.create_oval(x - medium_size, y - medium_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:94:16
+93	        for _ in range(dots_per_size):
+94	            x = random.randint(large_size, preview_width - large_size)
+95	            y = random.randint(large_size, preview_height - large_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:95:16
+94	            x = random.randint(large_size, preview_width - large_size)
+95	            y = random.randint(large_size, preview_height - large_size)
+96	            canvas.create_oval(x - large_size, y - large_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:108:31
+107	        for _ in range(num_dots):
+108	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+109	            x = random.randint(current_dot_size, preview_width - current_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:109:16
+108	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+109	            x = random.randint(current_dot_size, preview_width - current_dot_size)
+110	            y = random.randint(current_dot_size, preview_height - current_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:110:16
+109	            x = random.randint(current_dot_size, preview_width - current_dot_size)
+110	            y = random.randint(current_dot_size, preview_height - current_dot_size)
+111	            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:197:31
+196	        for _ in range(num_dots):
+197	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+198	            half_size = current_dot_size
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:199:16
+198	            half_size = current_dot_size
+199	            x = random.randint(half_size, width - half_size)
+200	            y = random.randint(half_size, height - half_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:200:16
+199	            x = random.randint(half_size, width - half_size)
+200	            y = random.randint(half_size, height - half_size)
+201	            draw.rectangle((x - half_size, y - half_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:214:16
+213	        for _ in range(dots_per_size + (1 if remainder > 0 else 0)):
+214	            x = random.randint(small_size, width - small_size)
+215	            y = random.randint(small_size, height - small_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:215:16
+214	            x = random.randint(small_size, width - small_size)
+215	            y = random.randint(small_size, height - small_size)
+216	            draw.ellipse((x - small_size, y - small_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:222:16
+221	        for _ in range(dots_per_size + (1 if remainder > 1 else 0)):
+222	            x = random.randint(medium_size, width - medium_size)
+223	            y = random.randint(medium_size, height - medium_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:223:16
+222	            x = random.randint(medium_size, width - medium_size)
+223	            y = random.randint(medium_size, height - medium_size)
+224	            draw.ellipse((x - medium_size, y - medium_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:230:16
+229	        for _ in range(dots_per_size):
+230	            x = random.randint(large_size, width - large_size)
+231	            y = random.randint(large_size, height - large_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:231:16
+230	            x = random.randint(large_size, width - large_size)
+231	            y = random.randint(large_size, height - large_size)
+232	            draw.ellipse((x - large_size, y - large_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:244:31
+243	        for _ in range(num_dots):
+244	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+245	            x = random.randint(current_dot_size, width - current_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:245:16
+244	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+245	            x = random.randint(current_dot_size, width - current_dot_size)
+246	            y = random.randint(current_dot_size, height - current_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/OperationalCode.py:246:16
+245	            x = random.randint(current_dot_size, width - current_dot_size)
+246	            y = random.randint(current_dot_size, height - current_dot_size)
+247	            draw.ellipse((x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/finalbackgroundcode.py:50:19
+49	            for y in range(preview_height):
+50	                if random.random() < threshold:
+51	                    pixels[x, y] = (0, 0, 0)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/finalbackgroundcode.py:56:16
+55	        for _ in range(num_dots):
+56	            x = random.randint(0, preview_width)
+57	            y = random.randint(0, preview_height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/finalbackgroundcode.py:57:16
+56	            x = random.randint(0, preview_width)
+57	            y = random.randint(0, preview_height)
+58	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/finalbackgroundcode.py:58:31
+57	            y = random.randint(0, preview_height)
+58	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+59	            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/finalbackgroundcode.py:118:19
+117	            for y in range(height):
+118	                if random.random() < threshold:
+119	                    pixels[x, y] = (0, 0, 0)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/finalbackgroundcode.py:123:16
+122	        for _ in range(num_dots):
+123	            x = random.randint(0, width)
+124	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/finalbackgroundcode.py:124:16
+123	            x = random.randint(0, width)
+124	            y = random.randint(0, height)
+125	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/finalbackgroundcode.py:125:31
+124	            y = random.randint(0, height)
+125	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+126	            draw.ellipse((x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/imagebackground.py:46:19
+45	            for y in range(preview_height):
+46	                if random.random() < threshold:
+47	                    pixels[x, y] = (0, 0, 0)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/imagebackground.py:54:16
+53	        for _ in range(num_dots):
+54	            x = random.randint(0, preview_width)
+55	            y = random.randint(0, preview_height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/imagebackground.py:55:16
+54	            x = random.randint(0, preview_width)
+55	            y = random.randint(0, preview_height)
+56	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/imagebackground.py:56:31
+55	            y = random.randint(0, preview_height)
+56	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+57	            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/imagebackground.py:108:19
+107	            for y in range(height):
+108	                if random.random() < threshold:
+109	                    pixels[x, y] = (0, 0, 0)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/imagebackground.py:113:16
+112	        for _ in range(num_dots):
+113	            x = random.randint(0, width)
+114	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/imagebackground.py:114:16
+113	            x = random.randint(0, width)
+114	            y = random.randint(0, height)
+115	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/imagebackground.py:115:31
+114	            y = random.randint(0, height)
+115	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+116	            draw.ellipse((x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test2backgroundcode.py:58:19
+57	            for y in range(height):
+58	                if random.random() < threshold:
+59	                    pixels[x, y] = (0, 0, 0)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test2backgroundcode.py:63:16
+62	        for _ in range(num_dots):
+63	            x = random.randint(0, width)
+64	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test2backgroundcode.py:64:16
+63	            x = random.randint(0, width)
+64	            y = random.randint(0, height)
+65	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test2backgroundcode.py:65:31
+64	            y = random.randint(0, height)
+65	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+66	            draw.ellipse((x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:53:16
+52	        for _ in range(num_dots):
+53	            x = random.randint(0, preview_width)
+54	            y = random.randint(0, preview_height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:54:16
+53	            x = random.randint(0, preview_width)
+54	            y = random.randint(0, preview_height)
+55	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:55:31
+54	            y = random.randint(0, preview_height)
+55	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+56	            half_size = current_dot_size
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:70:16
+69	        for _ in range(dots_per_size):
+70	            x = random.randint(0, preview_width)
+71	            y = random.randint(0, preview_height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:71:16
+70	            x = random.randint(0, preview_width)
+71	            y = random.randint(0, preview_height)
+72	            canvas.create_oval(x - small_size, y - small_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:77:16
+76	        for _ in range(dots_per_size):
+77	            x = random.randint(0, preview_width)
+78	            y = random.randint(0, preview_height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:78:16
+77	            x = random.randint(0, preview_width)
+78	            y = random.randint(0, preview_height)
+79	            canvas.create_oval(x - medium_size, y - medium_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:84:16
+83	        for _ in range(dots_per_size):
+84	            x = random.randint(0, preview_width)
+85	            y = random.randint(0, preview_height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:85:16
+84	            x = random.randint(0, preview_width)
+85	            y = random.randint(0, preview_height)
+86	            canvas.create_oval(x - large_size, y - large_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:94:19
+93	            for y in range(preview_height):
+94	                if random.random() < threshold:
+95	                    pixels[x, y] = (0, 0, 0)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:100:16
+99	        for _ in range(num_dots):
+100	            x = random.randint(0, preview_width)
+101	            y = random.randint(0, preview_height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:101:16
+100	            x = random.randint(0, preview_width)
+101	            y = random.randint(0, preview_height)
+102	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:102:31
+101	            y = random.randint(0, preview_height)
+102	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+103	            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:197:16
+196	        for _ in range(num_dots):
+197	            x = random.randint(0, width)
+198	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:198:16
+197	            x = random.randint(0, width)
+198	            y = random.randint(0, height)
+199	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:199:31
+198	            y = random.randint(0, height)
+199	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+200	            half_size = current_dot_size
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:213:16
+212	        for _ in range(dots_per_size):
+213	            x = random.randint(0, width)
+214	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:214:16
+213	            x = random.randint(0, width)
+214	            y = random.randint(0, height)
+215	            draw.ellipse((x - small_size, y - small_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:221:16
+220	        for _ in range(dots_per_size):
+221	            x = random.randint(0, width)
+222	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:222:16
+221	            x = random.randint(0, width)
+222	            y = random.randint(0, height)
+223	            draw.ellipse((x - medium_size, y - medium_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:229:16
+228	        for _ in range(dots_per_size):
+229	            x = random.randint(0, width)
+230	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:230:16
+229	            x = random.randint(0, width)
+230	            y = random.randint(0, height)
+231	            draw.ellipse((x - large_size, y - large_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:238:16
+237	        for _ in range(num_dots):
+238	            x = random.randint(0, width)
+239	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:239:16
+238	            x = random.randint(0, width)
+239	            y = random.randint(0, height)
+240	            draw.ellipse((x - scaled_dot_size, y - scaled_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:246:16
+245	        for _ in range(num_dots):
+246	            x = random.randint(0, width)
+247	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:247:16
+246	            x = random.randint(0, width)
+247	            y = random.randint(0, height)
+248	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/test3.py:248:31
+247	            y = random.randint(0, height)
+248	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+249	            draw.ellipse((x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/testbackgroundcode.py:54:19
+53	            for y in range(preview_height):
+54	                if random.random() < threshold:
+55	                    pixels[x, y] = (0, 0, 0)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/testbackgroundcode.py:62:16
+61	        for _ in range(num_dots):
+62	            x = random.randint(0, preview_width)
+63	            y = random.randint(0, preview_height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/testbackgroundcode.py:63:16
+62	            x = random.randint(0, preview_width)
+63	            y = random.randint(0, preview_height)
+64	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/testbackgroundcode.py:64:31
+63	            y = random.randint(0, preview_height)
+64	            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
+65	            canvas.create_oval(x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/testbackgroundcode.py:127:19
+126	            for y in range(height):
+127	                if random.random() < threshold:
+128	                    pixels[x, y] = (0, 0, 0)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/testbackgroundcode.py:132:16
+131	        for _ in range(num_dots):
+132	            x = random.randint(0, width)
+133	            y = random.randint(0, height)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/testbackgroundcode.py:133:16
+132	            x = random.randint(0, width)
+133	            y = random.randint(0, height)
+134	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+
+--------------------------------------------------
+>> Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.2/blacklists/blacklist_calls.html#b311-random
+   Location: ./Test codes/testbackgroundcode.py:134:31
+133	            y = random.randint(0, height)
+134	            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
+135	            draw.ellipse((x - current_dot_size, y - current_dot_size,
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 1255
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 79
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 79
+Files skipped (0):
