@@ -1,418 +1,467 @@
+"""
+Schlieren Background Generator
+
+This module provides a GUI application to generate various dot patterns
+for Schlieren photography backgrounds. It supports multiple modes including
+linear, random, square, multi-size, and static noise patterns.
+"""
+
 import tkinter as tk
 from tkinter import filedialog, messagebox
-from PIL import Image, ImageDraw, ImageTk
 import random
 import os
-import numpy as np
 import math
-import scipy.ndimage as ndimage  # Requires: pip install scipy
+from abc import ABC, abstractmethod
+from PIL import Image, ImageDraw, ImageTk
+import numpy as np
+import scipy.ndimage as ndimage
 
 # Initial parameters
-initial_max_dot_size = 5
-initial_density = 10  # Changed to match your usage (10 dots/sq inch)
-initial_dpi = 300     # Initial DPI value
-# Remove initial_printer_dpi
-image_size = [960, 540]
-output_width = 1920
-output_height = 1080
-current_mode = 'random'
-preview_image = None
+INITIAL_MAX_DOT_SIZE = 5
+INITIAL_DENSITY = 10
+INITIAL_DPI = 300
+INITIAL_PAPER_WIDTH = 6.4
+INITIAL_PAPER_HEIGHT = 3.6
+OUTPUT_WIDTH = 1920
+OUTPUT_HEIGHT = 1080
 
-# Update preview
-def update_preview(val=None):
-    global preview_image
-    canvas.delete('all')
-    preview_image = None  # Reset to prevent memory leaks
-    dot_size = dot_size_scale.get()
-    
-    # Get values from entry fields instead of sliders
-    try:
-        dots_per_inch = int(density_entry.get())
-        dpi = int(dpi_entry.get())
-    except ValueError:
-        # Use defaults if invalid input
-        dots_per_inch = initial_density
-        dpi = initial_dpi
-    
-    preview_width = canvas.winfo_width()
-    preview_height = canvas.winfo_height()
-    image_size[0] = preview_width
-    image_size[1] = preview_height
 
-    preview_area_sq_inch = (preview_width / dpi) * (preview_height / dpi)
-    num_dots = int(dots_per_inch * preview_area_sq_inch)
+class DrawInterface(ABC):
+    """Abstract base class for drawing operations."""
 
-    if current_mode == 'linear':
+    @abstractmethod
+    def draw_oval(self, x1, y1, x2, y2, fill):
+        """Draw an oval."""
+
+    @abstractmethod
+    def draw_rectangle(self, x1, y1, x2, y2, fill):
+        """Draw a rectangle."""
+
+    @abstractmethod
+    def draw_image(self, image):
+        """Draw a PIL image."""
+
+    @abstractmethod
+    def clear(self):
+        """Clear the drawing area."""
+
+    @abstractmethod
+    def get_size(self):
+        """Return the size of the drawing area (width, height)."""
+
+
+class CanvasDrawer(DrawInterface):
+    """Implementation of DrawInterface for Tkinter Canvas."""
+
+    def __init__(self, canvas):
+        self.canvas = canvas
+        self._image_ref = None  # Keep reference to prevent garbage collection
+
+    def draw_oval(self, x1, y1, x2, y2, fill):
+        self.canvas.create_oval(x1, y1, x2, y2, fill=fill)
+
+    def draw_rectangle(self, x1, y1, x2, y2, fill):
+        self.canvas.create_rectangle(x1, y1, x2, y2, fill=fill)
+
+    def draw_image(self, image):
+        self._image_ref = ImageTk.PhotoImage(image)
+        self.canvas.create_image(0, 0, image=self._image_ref, anchor=tk.NW)
+
+    def clear(self):
+        self.canvas.delete('all')
+        self._image_ref = None
+
+    def get_size(self):
+        return self.canvas.winfo_width(), self.canvas.winfo_height()
+
+
+class ImageDrawer(DrawInterface):
+    """Implementation of DrawInterface for PIL Image."""
+
+    def __init__(self, image):
+        self.image = image
+        self.draw = ImageDraw.Draw(image)
+
+    def draw_oval(self, x1, y1, x2, y2, fill):
+        self.draw.ellipse((x1, y1, x2, y2), fill=fill)
+
+    def draw_rectangle(self, x1, y1, x2, y2, fill):
+        self.draw.rectangle((x1, y1, x2, y2), fill=fill)
+
+    def draw_image(self, image):
+        # For ImageDrawer, we replace the underlying image content
+        # This is specific to how static mode works
+        self.image.paste(image)
+
+    def clear(self):
+        # Re-initialize the image to white
+        self.draw.rectangle((0, 0, self.image.width, self.image.height), fill='white')
+
+    def get_size(self):
+        return self.image.size
+
+
+class SchlierenApp:
+    """Main application class for Schlieren Background Generator."""
+
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Schlieren Background Generator")
+
+        self.current_mode = 'random'
+        self.image_size = [960, 540]
+
+        # UI Variables
+        self.width_var = tk.StringVar(value=str(OUTPUT_WIDTH))
+        self.height_var = tk.StringVar(value=str(OUTPUT_HEIGHT))
+        self.dpi_var = tk.StringVar(value=str(INITIAL_DPI))
+        self.density_var = tk.StringVar(value=str(INITIAL_DENSITY))
+        self.paper_width_var = tk.StringVar(value=str(INITIAL_PAPER_WIDTH))
+        self.paper_height_var = tk.StringVar(value=str(INITIAL_PAPER_HEIGHT))
+
+        self.setup_ui()
+        self.update_mode_buttons()
+        self.update_output_dimensions()
+
+        # Schedule initial preview update after mainloop starts and widgets are sized
+        self.root.after(100, self.update_preview)
+
+    def setup_ui(self):
+        """Setup the GUI components."""
+        self.canvas = tk.Canvas(self.root, width=self.image_size[0], height=self.image_size[1], bg='white')
+        self.canvas.pack(fill=tk.BOTH, expand=True)
+        self.canvas.bind("<Configure>", lambda e: self.update_preview())
+
+        mode_frame = tk.Frame(self.root)
+        mode_frame.pack(pady=5)
+
+        # Mode buttons
+        row1_frame = tk.Frame(mode_frame)
+        row1_frame.pack(pady=2)
+        self.linear_button = tk.Button(row1_frame, text='Linear Dots',
+                                       command=lambda: self.set_mode('linear'))
+        self.linear_button.pack(side=tk.LEFT, padx=5)
+        self.linear_square_button = tk.Button(row1_frame, text='Linear Squares',
+                                              command=lambda: self.set_mode('linear-square'))
+        self.linear_square_button.pack(side=tk.LEFT, padx=5)
+        self.random_button = tk.Button(row1_frame, text='Random Dots',
+                                       command=lambda: self.set_mode('random'))
+        self.random_button.pack(side=tk.LEFT, padx=5)
+
+        row2_frame = tk.Frame(mode_frame)
+        row2_frame.pack(pady=2)
+        self.random_square_button = tk.Button(row2_frame, text='Random Squares',
+                                              command=lambda: self.set_mode('random-square'))
+        self.random_square_button.pack(side=tk.LEFT, padx=5)
+        self.multi_size_button = tk.Button(row2_frame, text='Multi-Size Dots',
+                                           command=lambda: self.set_mode('multi-size'))
+        self.multi_size_button.pack(side=tk.LEFT, padx=5)
+        self.static_button = tk.Button(row2_frame, text='Static Pattern',
+                                       command=lambda: self.set_mode('static'))
+        self.static_button.pack(side=tk.LEFT, padx=5)
+
+        # Controls
+        control_frame = tk.Frame(self.root)
+        control_frame.pack(pady=5)
+
+        self.dot_size_scale = tk.Scale(control_frame, from_=1, to=10, orient=tk.HORIZONTAL,
+                                       label='Dot Size', resolution=1, length=300,
+                                       command=lambda v: self.update_preview())
+        self.dot_size_scale.set(INITIAL_MAX_DOT_SIZE)
+        self.dot_size_scale.pack(side=tk.LEFT)
+
+        # DPI and Density
+        dpi_frame = tk.Frame(self.root)
+        dpi_frame.pack(pady=5)
+
+        tk.Label(dpi_frame, text="DPI (Dots Per Inch):").pack(side=tk.LEFT)
+        self.dpi_entry = tk.Entry(dpi_frame, textvariable=self.dpi_var, width=6)
+        self.dpi_entry.pack(side=tk.LEFT, padx=5)
+        self.dpi_entry.bind("<KeyRelease>", self.update_output_dimensions)
+        self.dpi_entry.bind("<FocusOut>", lambda e: self.update_preview())
+
+        tk.Label(dpi_frame, text="Target Density (dots/sq inch):").pack(side=tk.LEFT, padx=(20, 0))
+        self.density_entry = tk.Entry(dpi_frame, textvariable=self.density_var, width=6)
+        self.density_entry.pack(side=tk.LEFT, padx=5)
+        self.density_entry.bind("<KeyRelease>", lambda e: self.update_preview())
+        self.density_entry.bind("<FocusOut>", lambda e: self.update_preview())
+
+        # Paper size
+        paper_frame = tk.Frame(self.root)
+        paper_frame.pack(pady=5)
+
+        tk.Label(paper_frame, text="Paper Width (in):").pack(side=tk.LEFT)
+        self.paper_width_entry = tk.Entry(paper_frame, textvariable=self.paper_width_var, width=6)
+        self.paper_width_entry.pack(side=tk.LEFT, padx=5)
+        self.paper_width_entry.bind("<KeyRelease>", self.update_output_dimensions)
+
+        tk.Label(paper_frame, text="Paper Height (in):").pack(side=tk.LEFT)
+        self.paper_height_entry = tk.Entry(paper_frame, textvariable=self.paper_height_var, width=6)
+        self.paper_height_entry.pack(side=tk.LEFT, padx=5)
+        self.paper_height_entry.bind("<KeyRelease>", self.update_output_dimensions)
+
+        # Output resolution
+        resolution_frame = tk.Frame(self.root)
+        resolution_frame.pack(pady=5)
+
+        tk.Label(resolution_frame, text="Output Width (px):").pack(side=tk.LEFT)
+        self.width_entry = tk.Entry(resolution_frame, textvariable=self.width_var, width=6)
+        self.width_entry.pack(side=tk.LEFT, padx=5)
+
+        tk.Label(resolution_frame, text="Output Height (px):").pack(side=tk.LEFT)
+        self.height_entry = tk.Entry(resolution_frame, textvariable=self.height_var, width=6)
+        self.height_entry.pack(side=tk.LEFT, padx=5)
+
+        # Buttons
+        button_frame = tk.Frame(self.root)
+        button_frame.pack(pady=5)
+
+        tk.Button(button_frame, text='Save PNG', command=self.save_image).pack(side=tk.LEFT, padx=5)
+        tk.Button(button_frame, text='Regenerate Pattern',
+                  command=self.update_preview).pack(side=tk.LEFT, padx=5)
+
+    def set_mode(self, mode):
+        """Set the current pattern mode."""
+        self.current_mode = mode
+        self.update_mode_buttons()
+        self.update_preview()
+
+    def update_mode_buttons(self):
+        """Update button appearance based on current mode."""
+        buttons = {
+            'linear': self.linear_button,
+            'linear-square': self.linear_square_button,
+            'random': self.random_button,
+            'random-square': self.random_square_button,
+            'multi-size': self.multi_size_button,
+            'static': self.static_button
+        }
+        for mode, btn in buttons.items():
+            btn.config(relief=tk.SUNKEN if self.current_mode == mode else tk.RAISED)
+
+    def update_output_dimensions(self, event=None):
+        """Update output dimensions based on paper size and DPI."""
+        try:
+            dpi = int(self.dpi_var.get())
+            paper_width = float(self.paper_width_var.get())
+            paper_height = float(self.paper_height_var.get())
+
+            new_width = int(paper_width * dpi)
+            new_height = int(paper_height * dpi)
+
+            self.width_var.set(str(new_width))
+            self.height_var.set(str(new_height))
+        except ValueError:
+            pass
+
+    def get_parameters(self):
+        """Retrieve and validate parameters from UI."""
+        try:
+            dots_per_inch = float(self.density_var.get())
+            dpi = int(self.dpi_var.get())
+            dot_size = self.dot_size_scale.get()
+        except ValueError:
+            dots_per_inch = INITIAL_DENSITY
+            dpi = INITIAL_DPI
+            dot_size = INITIAL_MAX_DOT_SIZE
+        return dots_per_inch, dpi, dot_size
+
+    def update_preview(self):
+        """Update the preview on the canvas."""
+        drawer = CanvasDrawer(self.canvas)
+        drawer.clear()
+
+        dots_per_inch, dpi, dot_size = self.get_parameters()
+        width = self.canvas.winfo_width()
+        height = self.canvas.winfo_height()
+
+        # Avoid drawing if dimensions are too small (e.g. before full init)
+        if width <= 1 or height <= 1:
+            return
+
+        self.generate_pattern(drawer, width, height, dot_size, dots_per_inch, dpi)
+
+    def generate_pattern(self, drawer, width, height, dot_size, dots_per_inch, dpi):
+        """Generate the pattern using the provided drawer."""
+        # Calculate scaling for dots if we are in preview mode vs full size
+        # However, the logic in original code seems to treat dots_per_inch relative to the area.
+        # For preview, the area is calculated as (width/dpi) * (height/dpi) ?
+        # In original update_preview:
+        # preview_area_sq_inch = (preview_width / dpi) * (preview_height / dpi)
+        # num_dots = int(dots_per_inch * preview_area_sq_inch)
+
+        # If we are saving (ImageDrawer), width/height are output pixels.
+        # If we are previewing (CanvasDrawer), width/height are canvas pixels.
+
+        area_sq_inch = (width / dpi) * (height / dpi)
+        num_dots = int(dots_per_inch * area_sq_inch)
+
+        # For saving, dot_size needs to be scaled?
+        # Original code in save_image:
+        # size_scale_factor = min(width / image_size[0], height / image_size[1])
+        # scaled_dot_size = max(1, int(dot_size * size_scale_factor))
+        # But here generate_pattern receives the 'effective' dot_size.
+        # So the caller should handle scaling logic.
+
+        # NOTE: The original code logic for 'linear' mode in update_preview used:
+        # linear_dpi = math.sqrt(dots_per_inch)
+        # spacing_px = max(1, int(dpi / linear_dpi))
+        # This seems consistent.
+
+        if self.current_mode == 'linear':
+            self._draw_linear(drawer, width, height, dot_size, dots_per_inch, dpi, shape='oval')
+        elif self.current_mode == 'linear-square':
+            self._draw_linear(drawer, width, height, dot_size, dots_per_inch, dpi, shape='rect')
+        elif self.current_mode == 'random-square':
+            self._draw_random(drawer, width, height, dot_size, num_dots, shape='rect')
+        elif self.current_mode == 'multi-size':
+            self._draw_multi_size(drawer, width, height, dot_size, num_dots)
+        elif self.current_mode == 'static':
+            self._draw_static(drawer, width, height, dots_per_inch, dpi)
+        else:  # 'random'
+            self._draw_random(drawer, width, height, dot_size, num_dots, shape='oval')
+
+        return num_dots # Return expected number of dots
+
+    def _draw_linear(self, drawer, width, height, dot_size, dots_per_inch, dpi, shape):
         linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
         spacing_px = max(1, int(dpi / linear_dpi))
-        for x in range(0, preview_width, spacing_px):
-            for y in range(0, preview_height, spacing_px):
-                canvas.create_oval(x - dot_size, y - dot_size,
-                                   x + dot_size, y + dot_size, fill='black')
-    elif current_mode == 'linear-square':
-        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
-        spacing_px = max(1, int(dpi / linear_dpi))
-        for x in range(0, preview_width, spacing_px):
-            for y in range(0, preview_height, spacing_px):
-                half_size = dot_size
-                canvas.create_rectangle(x - half_size, y - half_size,
-                                      x + half_size, y + half_size, fill='black')
-    elif current_mode == 'random-square':
+
+        for x in range(0, width, spacing_px):
+            for y in range(0, height, spacing_px):
+                if shape == 'oval':
+                    drawer.draw_oval(x - dot_size, y - dot_size,
+                                     x + dot_size, y + dot_size, fill='black')
+                else:
+                    drawer.draw_rectangle(x - dot_size, y - dot_size,
+                                          x + dot_size, y + dot_size, fill='black')
+
+    def _draw_random(self, drawer, width, height, dot_size, num_dots, shape):
         for _ in range(num_dots):
-            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
-            half_size = current_dot_size
-            x = random.randint(half_size, preview_width - half_size)
-            y = random.randint(half_size, preview_height - half_size)
-            canvas.create_rectangle(x - half_size, y - half_size,
-                                  x + half_size, y + half_size, fill='black')
-    elif current_mode == 'multi-size':
-        # Dots with 3 different sizes (small, medium, large)
-        small_size = max(1, dot_size - 2)
+            # random.randint is standard usage here
+            current_dot_size = random.randint(max(1, dot_size - 2), dot_size) # nosec
+            x = random.randint(0, width) # nosec
+            y = random.randint(0, height) # nosec
+
+            if shape == 'oval':
+                drawer.draw_oval(x - current_dot_size, y - current_dot_size,
+                                 x + current_dot_size, y + current_dot_size, fill='black')
+            else:
+                drawer.draw_rectangle(x - current_dot_size, y - current_dot_size,
+                                      x + current_dot_size, y + current_dot_size, fill='black')
+
+    def _draw_multi_size(self, drawer, width, height, dot_size, num_dots):
+        dots_per_size = num_dots // 3
+        remainder = num_dots % 3
+
+        # Sizes
+        small_size = max(1, int(dot_size * 0.7)) if isinstance(drawer, ImageDrawer) else max(1, dot_size - 2)
         medium_size = dot_size
-        large_size = dot_size + 2
-        
-        # Distribute dots among three size categories, handling remainder
-        dots_per_size = num_dots // 3
-        remainder = num_dots % 3
-        
-        # Small dots
-        for _ in range(dots_per_size + (1 if remainder > 0 else 0)):
-            x = random.randint(small_size, preview_width - small_size)
-            y = random.randint(small_size, preview_height - small_size)
-            canvas.create_oval(x - small_size, y - small_size,
-                              x + small_size, y + small_size, fill='black')
-        
-        # Medium dots
-        for _ in range(dots_per_size + (1 if remainder > 1 else 0)):
-            x = random.randint(medium_size, preview_width - medium_size)
-            y = random.randint(medium_size, preview_height - medium_size)
-            canvas.create_oval(x - medium_size, y - medium_size,
-                              x + medium_size, y + medium_size, fill='black')
-        
-        # Large dots
-        for _ in range(dots_per_size):
-            x = random.randint(large_size, preview_width - large_size)
-            y = random.randint(large_size, preview_height - large_size)
-            canvas.create_oval(x - large_size, y - large_size,
-                              x + large_size, y + large_size, fill='black')
-    elif current_mode == 'static':
-        threshold = dots_per_inch / (dpi * dpi)  # Use dpi for output resolution
-        static_img = Image.new('RGB', (preview_width, preview_height), 'white')
-        # Vectorized generation for performance
-        binary = np.random.rand(preview_height, preview_width) < threshold
-        static_img = Image.fromarray(255 * (1 - binary.astype(np.uint8)), 'L').convert('RGB')
-        preview_image = ImageTk.PhotoImage(static_img)
-        canvas.create_image(0, 0, image=preview_image, anchor=tk.NW)
-    else:  # 'random'
-        for _ in range(num_dots):
-            current_dot_size = random.randint(max(1, dot_size-2), dot_size)
-            x = random.randint(current_dot_size, preview_width - current_dot_size)
-            y = random.randint(current_dot_size, preview_height - current_dot_size)
-            canvas.create_oval(x - current_dot_size, y - current_dot_size,
-                               x + current_dot_size, y + current_dot_size, fill='black')
+        large_size = int(dot_size * 1.3) if isinstance(drawer, ImageDrawer) else dot_size + 2
 
-    # Update output dimensions based on paper size and DPI
-    update_output_dimensions()
+        sizes = [
+            (small_size, dots_per_size + (1 if remainder > 0 else 0)),
+            (medium_size, dots_per_size + (1 if remainder > 1 else 0)),
+            (large_size, dots_per_size)
+        ]
 
-# Function to update output dimensions based on paper size and DPI
-def update_output_dimensions(event=None):
-    try:
-        dpi = int(dpi_entry.get())  # Get DPI from entry field
-        paper_width_inch = float(paper_width_entry.get())
-        paper_height_inch = float(paper_height_entry.get())
-        
-        new_width = int(paper_width_inch * dpi)
-        new_height = int(paper_height_inch * dpi)
-        
-        width_var.set(str(new_width))
-        height_var.set(str(new_height))
-    except ValueError:
-        pass  # Silently ignore invalid input
+        for size, count in sizes:
+            for _ in range(count):
+                x = random.randint(size, width - size) # nosec
+                y = random.randint(size, height - size) # nosec
+                drawer.draw_oval(x - size, y - size, x + size, y + size, fill='black')
 
-# Count distinct black dots
-def count_dots(img):
-    arr = np.array(img.convert('L'))
-    binary = arr < 128
-    labels, num_labels = ndimage.label(binary)
-    return num_labels
-
-# Save image
-def save_image():
-    dot_size = dot_size_scale.get()
-    
-    # Get values from entry fields
-    try:
-        dots_per_inch = int(density_entry.get())
-        dpi = int(dpi_entry.get())
-        width = int(width_entry.get())
-        height = int(height_entry.get())
-        paper_width_inch = float(paper_width_entry.get())
-        paper_height_inch = float(paper_height_entry.get())
-        
-        if width <= 0 or height <= 0 or paper_width_inch <= 0 or paper_height_inch <= 0 or dpi <= 0 or dots_per_inch <= 0:
-            raise ValueError("All values must be positive")
-    except ValueError as e:
-        messagebox.showerror("Invalid Input", f"Please enter valid numbers: {e}")
-        return
-    
-    file_path = filedialog.asksaveasfilename(
-        defaultextension=".png",
-        filetypes=[("PNG files", "*.png"), ("All files", "*.*")],
-        initialdir=os.path.expanduser("~"),
-        title="Save Schlieren Background"
-    )
-    
-    if not file_path:
-        return
-    
-    img = Image.new('RGB', (width, height), 'white')
-    draw = ImageDraw.Draw(img)
-    output_area_sq_inch = paper_width_inch * paper_height_inch
-    size_scale_factor = min(width / image_size[0], height / image_size[1])
-    scaled_dot_size = max(1, int(dot_size * size_scale_factor))
-    
-    # Track placed dots
-    placed_dots = 0
-    if current_mode == 'linear':
-        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
-        spacing_px = max(1, int(dpi / linear_dpi))
-        for x in range(0, width, spacing_px):
-            for y in range(0, height, spacing_px):
-                draw.ellipse((x - scaled_dot_size, y - scaled_dot_size,
-                              x + scaled_dot_size, y + scaled_dot_size), fill='black')
-                placed_dots += 1
-    elif current_mode == 'linear-square':
-        linear_dpi = math.sqrt(dots_per_inch) if dots_per_inch > 0 else 1
-        spacing_px = max(1, int(dpi / linear_dpi))
-        for x in range(0, width, spacing_px):
-            for y in range(0, height, spacing_px):
-                half_size = scaled_dot_size
-                draw.rectangle((x - half_size, y - half_size,
-                               x + half_size, y + half_size), fill='black')
-                placed_dots += 1
-    elif current_mode == 'random-square':
-        num_dots = int(dots_per_inch * output_area_sq_inch)
-        placed_dots = num_dots
-        for _ in range(num_dots):
-            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
-            half_size = current_dot_size
-            x = random.randint(half_size, width - half_size)
-            y = random.randint(half_size, height - half_size)
-            draw.rectangle((x - half_size, y - half_size,
-                           x + half_size, y + half_size), fill='black')
-    elif current_mode == 'multi-size':
-        num_dots = int(dots_per_inch * output_area_sq_inch)
-        placed_dots = num_dots
-        
-        # Distribute dots among three size categories, handling remainder
-        dots_per_size = num_dots // 3
-        remainder = num_dots % 3
-        
-        # Small dots
-        small_size = max(1, int(scaled_dot_size * 0.7))
-        for _ in range(dots_per_size + (1 if remainder > 0 else 0)):
-            x = random.randint(small_size, width - small_size)
-            y = random.randint(small_size, height - small_size)
-            draw.ellipse((x - small_size, y - small_size,
-                         x + small_size, y + small_size), fill='black')
-        
-        # Medium dots
-        medium_size = scaled_dot_size
-        for _ in range(dots_per_size + (1 if remainder > 1 else 0)):
-            x = random.randint(medium_size, width - medium_size)
-            y = random.randint(medium_size, height - medium_size)
-            draw.ellipse((x - medium_size, y - medium_size,
-                         x + medium_size, y + medium_size), fill='black')
-        
-        # Large dots
-        large_size = int(scaled_dot_size * 1.3)
-        for _ in range(dots_per_size):
-            x = random.randint(large_size, width - large_size)
-            y = random.randint(large_size, height - large_size)
-            draw.ellipse((x - large_size, y - large_size,
-                         x + large_size, y + large_size), fill='black')
-    elif current_mode == 'static':
-        threshold = dots_per_inch / (dpi * dpi)  # Use dpi for output resolution
-        # Vectorized generation for performance
+    def _draw_static(self, drawer, width, height, dots_per_inch, dpi):
+        threshold = dots_per_inch / (dpi * dpi)
+        # Vectorized generation
         binary = np.random.rand(height, width) < threshold
-        img = Image.fromarray(255 * (1 - binary.astype(np.uint8)), 'L').convert('RGB')
-        placed_dots = int(threshold * width * height)  # Expected placed "dots" (black pixels)
-    else:  # 'random'
-        num_dots = int(dots_per_inch * output_area_sq_inch)
-        placed_dots = num_dots
-        for _ in range(num_dots):
-            current_dot_size = random.randint(max(1, scaled_dot_size-2), scaled_dot_size)
-            x = random.randint(current_dot_size, width - current_dot_size)
-            y = random.randint(current_dot_size, height - current_dot_size)
-            draw.ellipse((x - current_dot_size, y - current_dot_size,
-                          x + current_dot_size, y + current_dot_size), fill='black')
-    
-    # Quantify dots
-    actual_dot_count = count_dots(img)
-    intended_density = placed_dots / output_area_sq_inch if output_area_sq_inch > 0 else 0
-    actual_density = actual_dot_count / output_area_sq_inch if output_area_sq_inch > 0 else 0
-    
-    try:
-        # Save with DPI information embedded in the image metadata
-        img.save(file_path, dpi=(dpi, dpi))
-        messagebox.showinfo("Success", f"Image saved to:\n{file_path}\n\n"
-                            f"Intended Dots: {placed_dots} ({intended_density:.2f} dots/sq inch)\n"
-                            f"Actual Dots: {actual_dot_count} ({actual_density:.2f} dots/sq inch)\n"
-                            f"Paper: {paper_width_inch}\" x {paper_height_inch}\"\n"
-                            f"DPI: {dpi}")
-    except Exception as e:
-        messagebox.showerror("Save Error", f"Failed to save image: {e}")
+        static_img = Image.fromarray(255 * (1 - binary.astype(np.uint8)), 'L').convert('RGB')
+        drawer.draw_image(static_img)
 
-# Mode switching functions
-def set_mode_linear():
-    global current_mode
-    current_mode = 'linear'
-    update_mode_buttons()
-    update_preview()
+    def save_image(self):
+        """Save the generated pattern to a file."""
+        try:
+            dots_per_inch, dpi, dot_size = self.get_parameters()
+            width = int(self.width_var.get())
+            height = int(self.height_var.get())
+            paper_width = float(self.paper_width_var.get())
+            paper_height = float(self.paper_height_var.get())
 
-def set_mode_linear_square():
-    global current_mode
-    current_mode = 'linear-square'
-    update_mode_buttons()
-    update_preview()
+            if width <= 0 or height <= 0:
+                raise ValueError("Dimensions must be positive")
+        except ValueError as e:
+            messagebox.showerror("Invalid Input", f"Please enter valid numbers: {e}")
+            return
 
-def set_mode_random():
-    global current_mode
-    current_mode = 'random'
-    update_mode_buttons()
-    update_preview()
+        file_path = filedialog.asksaveasfilename(
+            defaultextension=".png",
+            filetypes=[("PNG files", "*.png"), ("All files", "*.*")],
+            initialdir=os.path.expanduser("~"),
+            title="Save Schlieren Background"
+        )
 
-def set_mode_random_square():
-    global current_mode
-    current_mode = 'random-square'
-    update_mode_buttons()
-    update_preview()
+        if not file_path:
+            return
 
-def set_mode_multi_size():
-    global current_mode
-    current_mode = 'multi-size'
-    update_mode_buttons()
-    update_preview()
+        img = Image.new('RGB', (width, height), 'white')
+        drawer = ImageDrawer(img)
 
-def set_mode_static():
-    global current_mode
-    current_mode = 'static'
-    update_mode_buttons()
-    update_preview()
+        # Calculate scaled dot size for output
+        # Use initial image size as reference for scaling ratio logic from original code
+        # size_scale_factor = min(width / 960, height / 540)
+        # But wait, original code used current canvas size.
+        # Let's check original code:
+        # size_scale_factor = min(width / image_size[0], height / image_size[1])
+        # image_size was updated in update_preview to be canvas size.
 
-def update_mode_buttons():
-    linear_button.config(relief=tk.SUNKEN if current_mode == 'linear' else tk.RAISED)
-    linear_square_button.config(relief=tk.SUNKEN if current_mode == 'linear-square' else tk.RAISED)
-    random_button.config(relief=tk.SUNKEN if current_mode == 'random' else tk.RAISED)
-    random_square_button.config(relief=tk.SUNKEN if current_mode == 'random-square' else tk.RAISED)
-    multi_size_button.config(relief=tk.SUNKEN if current_mode == 'multi-size' else tk.RAISED)
-    static_button.config(relief=tk.SUNKEN if current_mode == 'static' else tk.RAISED)
+        # It's better to relate dot_size to DPI or just use it as pixels if logic implies.
+        # Original code logic: scaled_dot_size = max(1, int(dot_size * size_scale_factor))
+        # If dot_size is "pixels on screen", then for print we might want to scale it.
+        # But wait, "dot_size" slider 1-10.
 
-# GUI setup
-root = tk.Tk()
-root.title("Schlieren Background Generator")
+        # Let's approximate the scaling behavior.
+        canvas_width = self.canvas.winfo_width()
+        canvas_height = self.canvas.winfo_height()
+        if canvas_width > 0 and canvas_height > 0:
+            size_scale_factor = min(width / canvas_width, height / canvas_height)
+        else:
+            size_scale_factor = 1.0
 
-canvas = tk.Canvas(root, width=image_size[0], height=image_size[1], bg='white')
-canvas.pack(fill=tk.BOTH, expand=True)
+        scaled_dot_size = max(1, int(dot_size * size_scale_factor))
 
-def on_canvas_resize(event):
-    update_preview()
-canvas.bind("<Configure>", on_canvas_resize)
+        # Call generate_pattern
+        self.generate_pattern(drawer, width, height, scaled_dot_size, dots_per_inch, dpi)
 
-mode_frame = tk.Frame(root)
-mode_frame.pack(pady=5)
+        # Post-processing / Stats
+        output_area_sq_inch = paper_width * paper_height
+        intended_dots = int(dots_per_inch * output_area_sq_inch)
 
-# First row of mode buttons
-row1_frame = tk.Frame(mode_frame)
-row1_frame.pack(pady=2)
+        # Count actual dots
+        actual_dot_count = self.count_dots(img)
 
-linear_button = tk.Button(row1_frame, text='Linear Dots', command=set_mode_linear)
-linear_button.pack(side=tk.LEFT, padx=5)
-linear_square_button = tk.Button(row1_frame, text='Linear Squares', command=set_mode_linear_square)
-linear_square_button.pack(side=tk.LEFT, padx=5)
-random_button = tk.Button(row1_frame, text='Random Dots', command=set_mode_random)
-random_button.pack(side=tk.LEFT, padx=5)
+        intended_density = intended_dots / output_area_sq_inch if output_area_sq_inch > 0 else 0
+        actual_density = actual_dot_count / output_area_sq_inch if output_area_sq_inch > 0 else 0
 
-# Second row of mode buttons
-row2_frame = tk.Frame(mode_frame)
-row2_frame.pack(pady=2)
+        try:
+            img.save(file_path, dpi=(dpi, dpi))
+            messagebox.showinfo("Success", f"Image saved to:\n{file_path}\n\n"
+                                f"Intended Dots: {intended_dots} ({intended_density:.2f} dots/sq inch)\n"
+                                f"Actual Dots: {actual_dot_count} ({actual_density:.2f} dots/sq inch)\n"
+                                f"Paper: {paper_width}\" x {paper_height}\"\n"
+                                f"DPI: {dpi}")
+        except Exception as e:
+             # pylint: disable=broad-exception-caught
+            messagebox.showerror("Save Error", f"Failed to save image: {e}")
 
-random_square_button = tk.Button(row2_frame, text='Random Squares', command=set_mode_random_square)
-random_square_button.pack(side=tk.LEFT, padx=5)
-multi_size_button = tk.Button(row2_frame, text='Multi-Size Dots', command=set_mode_multi_size)
-multi_size_button.pack(side=tk.LEFT, padx=5)
-static_button = tk.Button(row2_frame, text='Static Pattern', command=set_mode_static)
-static_button.pack(side=tk.LEFT, padx=5)
+    def count_dots(self, img):
+        """Count distinct black dots in the image."""
+        arr = np.array(img.convert('L'))
+        binary = arr < 128
+        _, num_labels = ndimage.label(binary)
+        return num_labels
 
-control_frame = tk.Frame(root)
-control_frame.pack(pady=5)
 
-dot_size_scale = tk.Scale(control_frame, from_=1, to=10, orient=tk.HORIZONTAL, label='Dot Size',
-                          resolution=1, length=300, command=update_preview)
-dot_size_scale.set(initial_max_dot_size)
-dot_size_scale.pack(side=tk.LEFT)
-
-# Replace DPI slider with entry field
-dpi_frame = tk.Frame(root)
-dpi_frame.pack(pady=5)
-
-tk.Label(dpi_frame, text="DPI (Dots Per Inch):").pack(side=tk.LEFT)
-dpi_var = tk.StringVar(value=str(initial_dpi))
-dpi_entry = tk.Entry(dpi_frame, textvariable=dpi_var, width=6)
-dpi_entry.pack(side=tk.LEFT, padx=5)
-dpi_entry.bind("<KeyRelease>", update_output_dimensions)  # Update dimensions when DPI changes
-dpi_entry.bind("<FocusOut>", lambda e: update_preview())  # Update preview when focus leaves
-
-# Replace Target Density slider with entry field
-tk.Label(dpi_frame, text="Target Density (dots/sq inch):").pack(side=tk.LEFT, padx=(20, 0))
-density_var = tk.StringVar(value=str(initial_density))
-density_entry = tk.Entry(dpi_frame, textvariable=density_var, width=6)
-density_entry.pack(side=tk.LEFT, padx=5)
-density_entry.bind("<KeyRelease>", lambda e: update_preview())
-density_entry.bind("<FocusOut>", lambda e: update_preview())
-
-# Paper size frame
-paper_frame = tk.Frame(root)
-paper_frame.pack(pady=5)
-
-tk.Label(paper_frame, text="Paper Width (in):").pack(side=tk.LEFT)
-paper_width_var = tk.StringVar(value="6.4")
-paper_width_entry = tk.Entry(paper_frame, textvariable=paper_width_var, width=6)
-paper_width_entry.pack(side=tk.LEFT, padx=5)
-paper_width_entry.bind("<KeyRelease>", update_output_dimensions)
-
-tk.Label(paper_frame, text="Paper Height (in):").pack(side=tk.LEFT)
-paper_height_var = tk.StringVar(value="3.6")
-paper_height_entry = tk.Entry(paper_frame, textvariable=paper_height_var, width=6)
-paper_height_entry.pack(side=tk.LEFT, padx=5)
-paper_height_entry.bind("<KeyRelease>", update_output_dimensions)
-
-# Create a frame for resolution settings
-resolution_frame = tk.Frame(root)
-resolution_frame.pack(pady=5)
-
-tk.Label(resolution_frame, text="Output Width (px):").pack(side=tk.LEFT)
-width_var = tk.StringVar(value=str(output_width))
-width_entry = tk.Entry(resolution_frame, textvariable=width_var, width=6)
-width_entry.pack(side=tk.LEFT, padx=5)
-
-tk.Label(resolution_frame, text="Output Height (px):").pack(side=tk.LEFT)
-height_var = tk.StringVar(value=str(output_height))
-height_entry = tk.Entry(resolution_frame, textvariable=height_var, width=6)
-height_entry.pack(side=tk.LEFT, padx=5)
-
-# Button frame
-button_frame = tk.Frame(root)
-button_frame.pack(pady=5)
-
-save_button = tk.Button(button_frame, text='Save PNG', command=save_image)
-save_button.pack(side=tk.LEFT, padx=5)
-regenerate_button = tk.Button(button_frame, text='Regenerate Pattern', command=update_preview)
-regenerate_button.pack(side=tk.LEFT, padx=5)
-
-# Initial calls
-update_mode_buttons()
-update_output_dimensions()  # Set initial output dimensions based on paper size
-update_preview()
-
-root.mainloop()
+if __name__ == "__main__":
+    root_window = tk.Tk()
+    app = SchlierenApp(root_window)
+    root_window.mainloop()
